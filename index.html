@@ -5,27 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yash Marketing - Audit OS</title>
   <style>
-    :root { --primary: #0f172a; --accent: #2563eb; --bg: #f1f5f9; --text: #0f172a; --card: #ffffff; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; padding: 15px; display: flex; justify-content: center; }
-    .container { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgb(0 0 0 / 0.1); width: 100%; max-width: 450px; }
+    :root { --primary: #0f172a; --accent: #2563eb; --bg: #f1f5f9; --text: #0f172a; --card: #ffffff; --success: #10b981; --danger: #ef4444; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; display: flex; justify-content: center; }
+    .container { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgb(0 0 0 / 0.1); width: 100%; max-width: 460px; box-sizing: border-box; }
     h2, h3 { text-align: center; color: var(--primary); margin-top: 0; }
-    input[type="text"], input[type="password"] { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
-    button { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 10px; }
+    input[type="text"], input[type="password"], textarea { width: 100%; padding: 12px; margin: 6px 0 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 15px; font-family: inherit; }
+    label.field-label { display: block; font-size: 12px; font-weight: bold; color: #475569; margin-top: 6px; }
+    button { width: 100%; padding: 13px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; margin-top: 8px; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-accent { background: var(--accent); }
-    .btn-danger { background: #ef4444; }
-    .hidden { display: none; }
+    .btn-danger { background: var(--danger); }
+    .btn-outline { background: #f8fafc; color: var(--primary); border: 1px solid #cbd5e1; }
+    .hidden { display: none !important; }
     .scan-list { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; max-height: 250px; overflow-y: auto; margin-bottom: 15px; font-size: 14px; }
     .scan-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding: 8px 0; }
-    .target-box { background: #dbeafe; border-left: 4px solid #2563eb; padding: 10px; margin-bottom: 15px; border-radius: 4px; font-weight: bold; text-align: center; color: #1e3a8a; }
+    .target-box { background: #dbeafe; border-left: 4px solid #2563eb; padding: 10px; margin-bottom: 14px; border-radius: 4px; font-weight: bold; text-align: center; color: #1e3a8a; }
     .status-msg { text-align: center; margin-top: 10px; font-weight: bold; font-size: 14px; }
-    
-    .camera-btn { display: block; background: #0f172a; color: white; padding: 18px; text-align: center; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 15px; font-size: 18px; box-shadow: 0 4px 6px rgb(0 0 0 / 0.2); }
+    .camera-btn { display: block; background: #0f172a; color: white; padding: 16px; text-align: center; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 12px; font-size: 17px; box-shadow: 0 4px 6px rgb(0 0 0 / 0.15); }
     .camera-btn:active { background: #1e293b; }
+
+    /* Mode Switcher Tabs */
+    .mode-tabs { display: flex; gap: 8px; margin-bottom: 15px; }
+    .mode-tab { flex: 1; margin-top: 0; padding: 10px 8px; font-size: 13px; background: #e2e8f0; color: #334155; border-radius: 8px; }
+    .mode-tab.active { background: var(--primary); color: #ffffff; }
+
+    /* AI Upload Area */
+    .media-btn-row { display: flex; gap: 8px; margin: 10px 0; }
+    .media-btn { flex: 1; text-align: center; padding: 12px 8px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; border: 1.5px dashed #2563eb; background: #eff6ff; color: #1e40af; }
+    .media-queue { font-size: 13px; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .ai-summary { display: flex; gap: 6px; margin: 12px 0 8px; font-size: 12px; font-weight: bold; text-align: center; }
+    .ai-chip { flex: 1; padding: 6px; border-radius: 6px; }
+    .chip-match { background: #dcfce7; color: #166534; }
+    .chip-short { background: #fee2e2; color: #991b1b; }
+    .chip-excess { background: #fef3c7; color: #92400e; }
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table.audit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.audit-table th, table.audit-table td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; vertical-align: top; }
+    table.audit-table th { background: #0f172a; color: #fff; }
   </style>
   <script src="https://unpkg.com/html5-qrcode"></script>
 </head>
 <body>
 
+  <!-- LOGIN SECTION -->
   <div id="loginSection" class="container">
     <h2>Yash Marketing - OS</h2>
     <input type="text" id="empId" placeholder="Employee ID">
@@ -34,386 +56,555 @@
     <div id="loginMsg" class="status-msg" style="color: #ef4444;"></div>
   </div>
 
+  <!-- MAIN AUDIT SECTION -->
   <div id="auditSection" class="container hidden">
-    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
       <span id="userBadge" style="font-weight: bold;"></span>
       <span style="font-size: 12px; background: #e2e8f0; padding: 4px 8px; border-radius: 20px;">Live Sync Mode</span>
     </div>
 
     <div id="targetBox" class="target-box">Fetching target...</div>
 
-    <div id="reader" style="width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 15px; border: 2px solid #e2e8f0;"></div>
-    
-    <button id="startScanBtn" class="camera-btn" onclick="startLiveScanner()">📷 Start Live Scanner</button>
-    <button id="stopScanBtn" class="btn-danger hidden" onclick="stopLiveScanner()" style="margin-bottom: 15px;">🛑 Stop Camera</button>
-    
-    <div id="actionMsg" class="status-msg">Camera off. Start scanner to begin.</div>
-
-    <div style="margin-top: 15px; margin-bottom: 15px; text-align: center;">
-      <label style="font-size: 12px; font-weight: bold; color: #64748b;">Hardware Scanner Ready</label>
-      <input type="text" id="hardwareScannerInput" placeholder="Tap here to use Scanner Gun..." style="width: 100%; padding: 15px; border: 2px solid #10b981; border-radius: 8px; font-size: 18px; font-weight: bold; text-align: center; background: #ecfdf5; color: #047857;">
+    <!-- MODE TABS -->
+    <div class="mode-tabs">
+      <button id="tabBarcode" class="mode-tab active" onclick="switchMode('barcode')">📊 Barcode / Gun</button>
+      <button id="tabAI" class="mode-tab" onclick="switchMode('ai')">🤖 AI Photo / Video</button>
     </div>
 
-    <h3>Scanned Items (Live)</h3>
-    <div class="scan-list" id="scanList">
-      <div style="text-align:center; color:#64748b;">Waiting for first scan...</div>
+    <!-- TAB 1: EXISTING BARCODE + HARDWARE SCANNER -->
+    <div id="barcodeModeSection">
+      <div id="reader" style="width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 15px; border: 2px solid #e2e8f0;"></div>
+
+      <button id="startScanBtn" class="camera-btn" onclick="startLiveScanner()">📷 Start Live Scanner</button>
+      <button id="stopScanBtn" class="btn-danger hidden" onclick="stopLiveScanner()" style="margin-bottom: 15px;">🛑 Stop Camera</button>
+
+      <div id="actionMsg" class="status-msg">Camera off. Start scanner to begin.</div>
+
+      <div style="margin-top: 15px; margin-bottom: 15px; text-align: center;">
+        <label style="font-size: 12px; font-weight: bold; color: #64748b;">Hardware Scanner Ready</label>
+        <input type="text" id="hardwareScannerInput" placeholder="Tap here to use Scanner Gun..." style="width: 100%; padding: 15px; border: 2px solid #10b981; border-radius: 8px; font-size: 18px; font-weight: bold; text-align: center; background: #ecfdf5; color: #047857;">
+      </div>
+
+      <h3>Scanned Items (Live)</h3>
+      <div class="scan-list" id="scanList">
+        <div style="text-align:center; color:#64748b;">Waiting for first scan...</div>
+      </div>
     </div>
-    
+
+    <!-- TAB 2: GEMINI AI PHOTO / VIDEO AUDIT -->
+    <div id="aiModeSection" class="hidden">
+      <label class="field-label">Brand (Auto-filled from target)</label>
+      <input type="text" id="aiBrand" placeholder="e.g., boAt, Portronics">
+
+      <label class="field-label">Rack / Shelf (Optional)</label>
+      <input type="text" id="aiRack" placeholder="e.g., Rack-A1">
+
+      <label class="field-label">Sealed Carton Notes (Optional)</label>
+      <textarea id="aiNotes" rows="2" placeholder="e.g., Airdopes 141 Black: 1 sealed carton = 20 pcs"></textarea>
+
+      <!-- Hidden inputs split cleanly for mobile compatibility -->
+      <input type="file" id="cameraPhotoInput" accept="image/*" capture="environment" class="hidden" onchange="handleMediaSelect(this)">
+      <input type="file" id="galleryMediaInput" accept="image/*,video/*" multiple class="hidden" onchange="handleMediaSelect(this)">
+
+      <div class="media-btn-row">
+        <div class="media-btn" onclick="document.getElementById('cameraPhotoInput').click()">📸 Take Photo</div>
+        <div class="media-btn" onclick="document.getElementById('galleryMediaInput').click()">📁 Gallery / Video</div>
+      </div>
+
+      <div id="mediaQueueBox" class="media-queue hidden">
+        <span id="mediaQueueText">0 files selected</span>
+        <button type="button" class="btn-outline" style="width:auto; padding:4px 10px; margin:0; font-size:12px;" onclick="clearSelectedMedia()">Clear</button>
+      </div>
+
+      <button id="aiSubmitBtn" class="btn-accent" onclick="submitAiAudit()">🤖 Scan & Match with Tally</button>
+      <div id="aiStatusMsg" class="status-msg">Add 1–3 clear rack photos (or a short 5–10s slow video).</div>
+
+      <div id="auditResult"></div>
+    </div>
+
     <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e2e8f0;">
     <button class="btn-danger" onclick="finishAudit()">Submit Report to Boss</button>
   </div>
-  
+
   <script>
     // ==========================================
-    // 🔗 API CONNECTION (PASTE NEW APP SCRIPT URL HERE)
+    // 🔗 API CONNECTION
     // ==========================================
     const API_URL = "https://script.google.com/macros/s/AKfycbyOXRMn9g6L3Vcy5JKbVYUUdR7svaz9gzDrbut2qk_7afP73Ks6AetA0fpCdunYAAoJQg/exec";
 
     let currentUser = "";
-    let localScans = {}; 
-    let audioCtx;
-    let html5QrCode;
+    let currentBrand = "";
+    let localScans = {};
+    let audioCtx = null;
+    let html5QrCode = null;
     let lastScannedText = "";
     let lastScanTime = 0;
+    let selectedAiFiles = [];
+
+    // --- UTILITIES ---
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function lockScannerFocus() {
+      const barcodeSec = document.getElementById('barcodeModeSection');
+      const hwInput = document.getElementById('hardwareScannerInput');
+      if (hwInput && barcodeSec && !barcodeSec.classList.contains('hidden')) {
+        hwInput.focus();
+      }
+    }
+
+    function switchMode(mode) {
+      const isBarcode = mode === 'barcode';
+      document.getElementById('barcodeModeSection').classList.toggle('hidden', !isBarcode);
+      document.getElementById('aiModeSection').classList.toggle('hidden', isBarcode);
+      document.getElementById('tabBarcode').classList.toggle('active', isBarcode);
+      document.getElementById('tabAI').classList.toggle('active', !isBarcode);
+
+      if (!isBarcode) {
+        stopLiveScanner();
+      } else {
+        lockScannerFocus();
+      }
+    }
 
     // --- API COMMUNICATION BRIDGE ---
     async function callAPI(payload) {
       try {
         const response = await fetch(API_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, 
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload),
           redirect: "follow"
         });
-        return await response.json();
+        const text = await response.text();
+        return JSON.parse(text);
       } catch (error) {
         console.error("API Error:", error);
-        return { success: false, message: "Network connection failed." };
+        return { success: false, message: "Network connection failed or server returned invalid response." };
       }
     }
 
-    // --- LOGIC ---
+    // --- LOGIN & SCHEDULE ---
     async function doLogin() {
-      const id = document.getElementById('empId').value;
-      const pass = document.getElementById('empPass').value;
+      const id = document.getElementById('empId').value.trim();
+      const pass = document.getElementById('empPass').value.trim();
+      if (!id || !pass) {
+        document.getElementById('loginMsg').innerText = "Please enter Employee ID and PIN.";
+        return;
+      }
+
       document.getElementById('loginMsg').innerText = "Authenticating via API...";
-      
       const res = await callAPI({ action: "authenticate", empId: id, password: pass });
-      
-      if(res.success) {
+
+      if (res.success) {
         currentUser = res.name;
         document.getElementById('loginSection').classList.add('hidden');
         document.getElementById('auditSection').classList.remove('hidden');
         document.getElementById('userBadge').innerText = `👤 ${res.name}`;
-        
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        try {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        } catch (e) {
+          console.warn("AudioContext init skipped:", e);
+        }
+
         fetchSchedule();
-        lockScannerFocus(); // Auto-focus hardware scanner
+        lockScannerFocus();
       } else {
-        document.getElementById('loginMsg').innerText = res.message;
+        document.getElementById('loginMsg').innerText = res.message || "Login failed.";
       }
     }
 
     async function fetchSchedule() {
       const res = await callAPI({ action: "getSchedule" });
-      if(res.success) {
-        document.getElementById('targetBox').innerHTML = `🎯 Target for ${res.day}: <br><span style="font-size:18px;">${res.brand}</span>`;
+      if (res.success) {
+        currentBrand = res.brand || "";
+        document.getElementById('targetBox').innerHTML = `🎯 Target for ${escapeHtml(res.day)}: <br><span style="font-size:18px;">${escapeHtml(currentBrand)}</span>`;
+        const aiBrandInput = document.getElementById('aiBrand');
+        if (aiBrandInput && !aiBrandInput.value) {
+          aiBrandInput.value = currentBrand;
+        }
       }
     }
 
     function playBeep() {
-      if(!audioCtx) return;
-      const oscillator = audioCtx.createOscillator();
-      oscillator.type = 'sine';
-      oscillator.frequency.setValueAtTime(800, audioCtx.currentTime); 
-      oscillator.connect(audioCtx.destination);
-      oscillator.start();
-      setTimeout(() => oscillator.stop(), 150);
+      if (!audioCtx) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const oscillator = audioCtx.createOscillator();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+        oscillator.connect(audioCtx.destination);
+        oscillator.start();
+        setTimeout(() => oscillator.stop(), 150);
+      } catch (e) {}
     }
 
-    // --- CRASH-FREE MOBILE CAMERA SCANNER ---
+    // --- BARCODE LIVE CAMERA SCANNER ---
     function startLiveScanner() {
       document.getElementById('actionMsg').innerHTML = "<span style='color:#2563eb;'>Requesting Camera Permission... ⏳</span><br><small>Keep phone 5 inches away from box</small>";
 
       Html5Qrcode.getCameras().then(devices => {
         if (devices && devices.length) {
           if (!html5QrCode) html5QrCode = new Html5Qrcode("reader");
-          
+
           document.getElementById('startScanBtn').classList.add('hidden');
           document.getElementById('stopScanBtn').classList.remove('hidden');
           document.getElementById('actionMsg').innerHTML = "<span style='color:#10b981;'>Camera Active. Keep 5 inches away to focus.</span>";
 
           html5QrCode.start(
-            { facingMode: "environment" }, 
-            { 
-              fps: 20, 
-              qrbox: { width: 280, height: 100 }, 
-              disableFlip: true, 
-              formatsToSupport: [ 
-                Html5QrcodeSupportedFormats.CODE_128, 
-                Html5QrcodeSupportedFormats.EAN_13, 
+            { facingMode: "environment" },
+            {
+              fps: 20,
+              qrbox: { width: 280, height: 100 },
+              disableFlip: true,
+              formatsToSupport: [
+                Html5QrcodeSupportedFormats.CODE_128,
+                Html5QrcodeSupportedFormats.EAN_13,
                 Html5QrcodeSupportedFormats.EAN_8,
                 Html5QrcodeSupportedFormats.UPC_A,
                 Html5QrcodeSupportedFormats.CODE_39
-              ] 
+              ]
             },
-            (decodedText, decodedResult) => {
-              let currentTime = new Date().getTime();
-              if (decodedText === lastScannedText && (currentTime - lastScanTime) < 3000) return; 
-              lastScannedText = decodedText; lastScanTime = currentTime;
+            (decodedText) => {
+              const currentTime = Date.now();
+              if (decodedText === lastScannedText && (currentTime - lastScanTime) < 3000) return;
+              lastScannedText = decodedText;
+              lastScanTime = currentTime;
               playBeep();
               processScannedBarcode(decodedText);
             },
-            (errorMessage) => {}
+            () => {}
           ).catch(err => {
-            document.getElementById('actionMsg').innerHTML = `<span style="color:#ef4444;">Scanner Error: ${err}</span>`;
+            document.getElementById('actionMsg').innerHTML = `<span style="color:#ef4444;">Scanner Error: ${escapeHtml(err)}</span>`;
           });
         }
-      }).catch(err => {
+      }).catch(() => {
         document.getElementById('actionMsg').innerHTML = `<span style="color:#ef4444;">❌ Permission Denied! Please allow camera access.</span>`;
       });
     }
 
     function stopLiveScanner() {
-      if (html5QrCode) {
+      if (html5QrCode && html5QrCode.isScanning) {
         html5QrCode.stop().then(() => {
           document.getElementById('startScanBtn').classList.remove('hidden');
           document.getElementById('stopScanBtn').classList.add('hidden');
           document.getElementById('actionMsg').innerHTML = "Camera stopped.";
-        });
+        }).catch(() => {});
       }
     }
 
-    // 🚀 UPGRADED: OPTIMISTIC UI WITH ERROR HANDLING (No infinite "Syncing...")
     function processScannedBarcode(decodedText) {
-      if(localScans[decodedText]) {
+      if (localScans[decodedText]) {
         localScans[decodedText].qty += 1;
       } else {
-        localScans[decodedText] = { qty: 1, name: "Syncing..." }; 
+        localScans[decodedText] = { qty: 1, name: "Syncing..." };
       }
       updateUIList();
-      document.getElementById('actionMsg').innerHTML = `<span style='color:#f59e0b;'>Background Syncing ${decodedText}... 🚀</span>`;
-      
+      document.getElementById('actionMsg').innerHTML = `<span style='color:#f59e0b;'>Background Syncing ${escapeHtml(decodedText)}... 🚀</span>`;
+
       callAPI({ action: "submitLiveScan", barcode: decodedText, userName: currentUser })
         .then(res => {
-          if(res.success) {
-            let displayName = res.brand + " " + res.itemName;
-            if(res.itemName === "Unknown Item") displayName = res.barcode;
-            
+          if (res.success) {
+            let displayName = `${res.brand} ${res.itemName}`;
+            if (res.itemName === "Unknown Item") displayName = res.barcode;
             localScans[decodedText].name = displayName;
             updateUIList();
-            document.getElementById('actionMsg').innerHTML = `✅ Synced: <b style="color:#10b981">${res.itemName}</b>`;
+            document.getElementById('actionMsg').innerHTML = `✅ Synced: <b style="color:#10b981">${escapeHtml(res.itemName)}</b>`;
           } else {
-            // Unlocks UI if backend throws an error
             localScans[decodedText].name = "❌ Sync Failed";
             updateUIList();
-            document.getElementById('actionMsg').innerHTML = `<span style='color:#ef4444;'>Server Error: ${res.message}</span>`;
+            document.getElementById('actionMsg').innerHTML = `<span style='color:#ef4444;'>Server Error: ${escapeHtml(res.message)}</span>`;
           }
         })
-        .catch(err => {
-            // Unlocks UI if network completely drops
-            localScans[decodedText].name = "❌ Network Drop";
-            updateUIList();
-            document.getElementById('actionMsg').innerHTML = `<span style='color:#ef4444;'>Connection Lost. Try again.</span>`;
+        .catch(() => {
+          localScans[decodedText].name = "❌ Network Drop";
+          updateUIList();
+          document.getElementById('actionMsg').innerHTML = `<span style='color:#ef4444;'>Connection Lost. Try again.</span>`;
         });
     }
 
     function updateUIList() {
       const listDiv = document.getElementById('scanList');
       listDiv.innerHTML = "";
-      for (const [barcode, data] of Object.entries(localScans)) {
+      for (const [, data] of Object.entries(localScans)) {
         listDiv.innerHTML = `<div class="scan-item">
-          <span style="font-size: 13px;">📦 ${data.name}</span>
+          <span style="font-size: 13px;">📦 ${escapeHtml(data.name)}</span>
           <span style="font-weight:bold; color:#10b981; margin-left: 10px;">Qty: ${data.qty}</span>
-        </div>` + listDiv.innerHTML; 
+        </div>` + listDiv.innerHTML;
       }
     }
 
-    async function finishAudit() {
-      if(!confirm("End audit and fire mismatch report to Boss on WhatsApp?")) return;
-      if (html5QrCode) html5QrCode.stop().catch(e => console.log("Stopped"));
-      
-      document.getElementById('actionMsg').innerHTML = `<span style="color:#3b82f6;">Processing Server Report...</span>`;
-      
-      const res = await callAPI({ action: "generateReport", userName: currentUser });
-      
-      document.getElementById('actionMsg').innerHTML = `<span style="color:#10b981;">${res.message}</span>`;
-      if(res.success) setTimeout(() => { location.reload(); }, 3500); 
+    // --- GEMINI AI PHOTO / VIDEO AUDIT ---
+    function handleMediaSelect(input) {
+      const newFiles = Array.from(input.files || []);
+      if (newFiles.length) {
+        selectedAiFiles.push(...newFiles);
+        updateMediaQueueUI();
+      }
+      input.value = ""; // Allows taking multiple camera photos one after another
     }
 
-// ==========================================
-// HYBRID MODE: HARDWARE SCANNER LISTENER
-// ==========================================
-document.addEventListener("DOMContentLoaded", () => {
-  const hwInput = document.getElementById('hardwareScannerInput');
-  
-  if(hwInput) {
-    hwInput.addEventListener('keypress', function (e) {
-      if (e.key === 'Enter') {
-        e.preventDefault(); 
-        
-        let scannedCode = this.value.trim();
-        let currentTime = new Date().getTime();
-        
-        // 🚀 FIX: Prevent rapid-fire duplicate scans (1.5-second cooldown)
-        if (scannedCode === lastScannedText && (currentTime - lastScanTime) < 1500) {
-          this.value = ""; // Clear input
-          return; // Ignore the duplicate scan
+    function clearSelectedMedia() {
+      selectedAiFiles = [];
+      updateMediaQueueUI();
+    }
+
+    function updateMediaQueueUI() {
+      const box = document.getElementById('mediaQueueBox');
+      const txt = document.getElementById('mediaQueueText');
+      if (!selectedAiFiles.length) {
+        box.classList.add('hidden');
+        return;
+      }
+      const imgCount = selectedAiFiles.filter(f => f.type.startsWith('image/')).length;
+      const vidCount = selectedAiFiles.filter(f => f.type.startsWith('video/')).length;
+      txt.innerText = `Selected: ${imgCount} photo(s), ${vidCount} video(s)`;
+      box.classList.remove('hidden');
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 1200 / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(objectUrl);
+          resolve(canvas.toDataURL('image/jpeg', 0.75));
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error(`Could not load image: ${file.name}`));
+        };
+        img.src = objectUrl;
+      });
+    }
+
+    function extractVideoFrames(videoFile, frameCount = 4) {
+      return new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(videoFile);
+        const video = document.createElement('video');
+        video.preload = 'metadata';
+        video.muted = true;
+        video.playsInline = true;
+        const frames = [];
+
+        video.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error(`Could not read video: ${videoFile.name}`));
+        };
+
+        video.onloadedmetadata = async () => {
+          try {
+            const duration = video.duration;
+            if (!duration || !isFinite(duration)) {
+              throw new Error("Invalid video duration.");
+            }
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, 1200 / video.videoWidth);
+            canvas.width = Math.round(video.videoWidth * scale);
+            canvas.height = Math.round(video.videoHeight * scale);
+            const ctx = canvas.getContext('2d');
+
+            for (let i = 1; i <= frameCount; i++) {
+              const targetTime = (duration / (frameCount + 1)) * i;
+              await new Promise((resSeek, rejSeek) => {
+                video.onseeked = () => {
+                  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                  frames.push(canvas.toDataURL('image/jpeg', 0.75));
+                  resSeek();
+                };
+                video.onerror = () => rejSeek(new Error("Video frame seek failed."));
+                video.currentTime = targetTime;
+              });
+            }
+            URL.revokeObjectURL(objectUrl);
+            resolve(frames);
+          } catch (err) {
+            URL.revokeObjectURL(objectUrl);
+            reject(err);
+          }
+        };
+
+        video.src = objectUrl;
+      });
+    }
+
+    async function submitAiAudit() {
+      if (!selectedAiFiles.length) {
+        alert('Pehle stock ki kam se kam 1 photo ya video select karein!');
+        return;
+      }
+
+      const btn = document.getElementById('aiSubmitBtn');
+      const statusMsg = document.getElementById('aiStatusMsg');
+      const resultDiv = document.getElementById('auditResult');
+
+      btn.disabled = true;
+      resultDiv.innerHTML = "";
+      statusMsg.innerHTML = `<span style="color:#2563eb;">Preparing & compressing media... ⏳</span>`;
+
+      try {
+        const processedImages = [];
+        for (const file of selectedAiFiles) {
+          if (file.type.startsWith('video/')) {
+            const frames = await extractVideoFrames(file, 4);
+            processedImages.push(...frames);
+          } else if (file.type.startsWith('image/')) {
+            processedImages.push(await compressImage(file));
+          }
         }
-        
-        if (scannedCode !== "") {
-          lastScannedText = scannedCode; 
-          lastScanTime = currentTime;
-          
-          playBeep(); 
-          processScannedBarcode(scannedCode);
-          this.value = ""; 
-          this.focus(); 
+
+        if (!processedImages.length) {
+          throw new Error("Koi valid photo ya video nahi mili.");
         }
+
+        statusMsg.innerHTML = `<span style="color:#f59e0b;">Scanning ${processedImages.length} frame(s) with Gemini AI... (5–20 sec)</span>`;
+
+        const payload = {
+          action: "runGeminiStockAudit",
+          staffName: currentUser || "Staff",
+          brand: document.getElementById('aiBrand').value.trim() || currentBrand,
+          rack: document.getElementById('aiRack').value.trim(),
+          sealedCartonNotes: document.getElementById('aiNotes').value.trim(),
+          images: processedImages
+        };
+
+        const res = await callAPI(payload);
+
+        if (res.success) {
+          statusMsg.innerHTML = `<span style="color:#10b981;">✅ AI Audit complete & saved to Sheet!</span>`;
+          renderReport(res);
+          clearSelectedMedia();
+        } else {
+          statusMsg.innerHTML = `<span style="color:#ef4444;">❌ ${escapeHtml(res.message || "Audit failed.")}</span>`;
+        }
+      } catch (err) {
+        statusMsg.innerHTML = `<span style="color:#ef4444;">❌ Error: ${escapeHtml(err.message)}</span>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderReport(res) {
+      const report = res.report || [];
+      const unmatched = res.unmatched || [];
+
+      const matchCount = report.filter(r => r.status === 'MATCH').length;
+      const shortCount = report.filter(r => r.status.startsWith('SHORT')).length;
+      const excessCount = report.filter(r => r.status.startsWith('EXCESS')).length;
+
+      let html = `
+        <div class="ai-summary">
+          <div class="ai-chip chip-match">Match: ${matchCount}</div>
+          <div class="ai-chip chip-short">Short: ${shortCount}</div>
+          <div class="ai-chip chip-excess">Excess: ${excessCount}</div>
+        </div>
+        <div class="table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr><th>Item</th><th>Tally</th><th>AI</th><th>Diff</th><th>Status</th></tr>
+            </thead>
+            <tbody>`;
+
+      report.forEach(r => {
+        let bg = '#fee2e2';
+        if (r.status === 'MATCH') bg = '#dcfce7';
+        else if (r.status.startsWith('EXCESS')) bg = '#fef3c7';
+
+        html += `<tr style="background:${bg}">
+          <td><b>${escapeHtml(r.itemName)}</b><br><small>${escapeHtml(r.colour)}</small></td>
+          <td>${Number(r.tallyQty) || 0}</td>
+          <td>${Number(r.aiQty) || 0}</td>
+          <td>${Number(r.diff) || 0}</td>
+          <td><b>${escapeHtml(r.status)}</b>${r.notes ? `<br><small>${escapeHtml(r.notes)}</small>` : ''}</td>
+        </tr>`;
+      });
+
+      html += `</tbody></table></div>`;
+
+      if (unmatched.length > 0) {
+        html += `<div style="margin-top:12px; font-size:12px; background:#fff7ed; border:1px solid #fdba74; padding:8px; border-radius:8px;">
+          <b>⚠️ Catalog ke bahar dikhe items:</b><ul style="margin:6px 0 0; padding-left:18px;">`;
+        unmatched.forEach(u => {
+          html += `<li>${escapeHtml(u.visible_label)} — Qty: ${Number(u.counted_qty) || 0}</li>`;
+        });
+        html += `</ul></div>`;
+      }
+
+      document.getElementById('auditResult').innerHTML = html;
+    }
+
+    // --- FINISH AUDIT ---
+    async function finishAudit() {
+      if (!confirm("End audit and fire mismatch report to Boss on WhatsApp?")) return;
+      stopLiveScanner();
+
+      document.getElementById('actionMsg').innerHTML = `<span style="color:#3b82f6;">Processing Server Report...</span>`;
+      const res = await callAPI({ action: "generateReport", userName: currentUser });
+
+      document.getElementById('actionMsg').innerHTML = `<span style="color:#10b981;">${escapeHtml(res.message)}</span>`;
+      if (res.success) setTimeout(() => { location.reload(); }, 3500);
+    }
+
+    // --- HARDWARE SCANNER LISTENER ---
+    document.addEventListener("DOMContentLoaded", () => {
+      const hwInput = document.getElementById('hardwareScannerInput');
+      if (hwInput) {
+        hwInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            const scannedCode = this.value.trim();
+            const currentTime = Date.now();
+
+            if (scannedCode === lastScannedText && (currentTime - lastScanTime) < 1500) {
+              this.value = "";
+              return;
+            }
+
+            if (scannedCode !== "") {
+              lastScannedText = scannedCode;
+              lastScanTime = currentTime;
+              playBeep();
+              processScannedBarcode(scannedCode);
+              this.value = "";
+              this.focus();
+            }
+          }
+        });
       }
     });
-  }
-});
 
-    // ==========================================
-    // AUTO-LOGIN (SSO) RECEIVER ENGINE
-    // ==========================================
-    window.onload = function() {
+    // --- AUTO-LOGIN (SSO) RECEIVER ---
+    window.onload = function () {
       const urlParams = new URLSearchParams(window.location.search);
       const ssoId = urlParams.get('empId');
       const ssoPass = urlParams.get('pass');
 
       if (ssoId && ssoPass) {
-        if (document.getElementById('empId')) {
-          document.getElementById('empId').value = ssoId;
-        } else if (document.getElementById('username')) {
-          document.getElementById('username').value = ssoId;
-        }
-
-        if (document.getElementById('empPass')) {
-          document.getElementById('empPass').value = ssoPass;
-        } else if (document.getElementById('password')) {
-          document.getElementById('password').value = ssoPass;
-        }
-
-        if (typeof doLogin === 'function') {
-          doLogin();
-        } else if (typeof login === 'function') {
-          login();
-        } else if (typeof executeLogin === 'function') {
-          executeLogin();
-        }
-      } 
-      else {
+        document.getElementById('empId').value = ssoId;
+        document.getElementById('empPass').value = ssoPass;
+        doLogin();
+      } else {
         const cachedId = localStorage.getItem('ym_cached_id');
         const cachedPass = localStorage.getItem('ym_cached_pass');
-        
         if (cachedId && cachedPass) {
-          if (document.getElementById('empId')) document.getElementById('empId').value = cachedId;
-          else if (document.getElementById('username')) document.getElementById('username').value = cachedId;
-          
-          if (document.getElementById('empPass')) document.getElementById('empPass').value = cachedPass;
-          else if (document.getElementById('password')) document.getElementById('password').value = cachedPass;
-          
-          if (typeof doLogin === 'function') doLogin();
-          else if (typeof login === 'function') login();
-          else if (typeof executeLogin === 'function') executeLogin();
+          document.getElementById('empId').value = cachedId;
+          document.getElementById('empPass').value = cachedPass;
+          doLogin();
         }
       }
     };
   </script>
 </body>
 </html>
-<!-- Apne Stock Audit App form mein yeh inputs add karein -->
-<input type="file" id="mediaInput" accept="image/*,video/*" multiple capture="environment">
-<button onclick="submitAudit()">Scan & Match with Tally</button>
-<div id="auditResult"></div>
-
-<script>
-// Image ko 1200px max width par compress karein
-function compressImage(file) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const scale = Math.min(1, 1200 / img.width);
-      canvas.width = img.width * scale;
-      canvas.height = img.height * scale;
-      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      resolve(canvas.toDataURL('image/jpeg', 0.75));
-    };
-    img.src = URL.createObjectURL(file);
-  });
-}
-
-// Video se 4 evenly-spaced sharp frames nikalne ka helper
-function extractVideoFrames(videoFile, frameCount = 4) {
-  return new Promise((resolve) => {
-    const video = document.createElement('video');
-    video.src = URL.createObjectURL(videoFile);
-    video.muted = true;
-    const frames = [];
-
-    video.onloadedmetadata = async () => {
-      const canvas = document.createElement('canvas');
-      const scale = Math.min(1, 1200 / video.videoWidth);
-      canvas.width = video.videoWidth * scale;
-      canvas.height = video.videoHeight * scale;
-      const ctx = canvas.getContext('2d');
-
-      for (let i = 1; i <= frameCount; i++) {
-        const time = (video.duration / (frameCount + 1)) * i;
-        await new Promise(r => {
-          video.currentTime = time;
-          video.onseeked = () => {
-            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-            frames.push(canvas.toDataURL('image/jpeg', 0.75));
-            r();
-          };
-        });
-      }
-      resolve(frames);
-    };
-  });
-}
-
-async function submitAudit() {
-  const files = Array.from(document.getElementById('mediaInput').files);
-  if (!files.length) return alert('Pehle stock ki photo ya video select karein!');
-
-  let processedImages = [];
-  for (const file of files) {
-    if (file.type.startsWith('video/')) {
-      const frames = await extractVideoFrames(file, 4);
-      processedImages.push(...frames);
-    } else if (file.type.startsWith('image/')) {
-      processedImages.push(await compressImage(file));
-    }
-  }
-
-  const payload = {
-    staffName: 'Vishal', // Apne app ke logged-in user variable se replace karein
-    brand: 'boAt',       // Selected Brand dropdown value
-    rack: 'Rack-A1',     // Selected Rack dropdown value
-    images: processedImages,
-    sealedCartonNotes: '' // Optional: e.g. "2 sealed master cartons of Airdopes 141 (20 pcs each)"
-  };
-
-  // Agar frontend GAS HtmlService par hai:
-  google.script.run
-    .withSuccessHandler(renderReport)
-    .withFailureHandler(err => alert('Error: ' + err.message))
-    .runGeminiStockAudit(payload);
-}
-
-function renderReport(res) {
-  if (!res.success) return alert(res.message);
-  let html = '<table border="1" style="width:100%; border-collapse:collapse;"><tr><th>Item</th><th>Tally</th><th>AI Count</th><th>Diff</th><th>Status</th></tr>';
-  res.report.forEach(r => {
-    const color = r.status === 'MATCH' ? '#d4edda' : '#f8d7da';
-    html += `<tr style="background:${color}"><td>${r.itemName}</td><td>${r.tallyQty}</td><td>${r.aiQty}</td><td>${r.diff}</td><td><b>${r.status}</b><br><small>${r.notes}</small></td></tr>`;
-  });
-  html += '</table>';
-  document.getElementById('auditResult').innerHTML = html;
-}
-</script>
