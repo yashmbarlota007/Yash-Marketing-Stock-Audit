@@ -324,3 +324,96 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 </body>
 </html>
+<!-- Apne Stock Audit App form mein yeh inputs add karein -->
+<input type="file" id="mediaInput" accept="image/*,video/*" multiple capture="environment">
+<button onclick="submitAudit()">Scan & Match with Tally</button>
+<div id="auditResult"></div>
+
+<script>
+// Image ko 1200px max width par compress karein
+function compressImage(file) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(1, 1200 / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL('image/jpeg', 0.75));
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+// Video se 4 evenly-spaced sharp frames nikalne ka helper
+function extractVideoFrames(videoFile, frameCount = 4) {
+  return new Promise((resolve) => {
+    const video = document.createElement('video');
+    video.src = URL.createObjectURL(videoFile);
+    video.muted = true;
+    const frames = [];
+
+    video.onloadedmetadata = async () => {
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(1, 1200 / video.videoWidth);
+      canvas.width = video.videoWidth * scale;
+      canvas.height = video.videoHeight * scale;
+      const ctx = canvas.getContext('2d');
+
+      for (let i = 1; i <= frameCount; i++) {
+        const time = (video.duration / (frameCount + 1)) * i;
+        await new Promise(r => {
+          video.currentTime = time;
+          video.onseeked = () => {
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            frames.push(canvas.toDataURL('image/jpeg', 0.75));
+            r();
+          };
+        });
+      }
+      resolve(frames);
+    };
+  });
+}
+
+async function submitAudit() {
+  const files = Array.from(document.getElementById('mediaInput').files);
+  if (!files.length) return alert('Pehle stock ki photo ya video select karein!');
+
+  let processedImages = [];
+  for (const file of files) {
+    if (file.type.startsWith('video/')) {
+      const frames = await extractVideoFrames(file, 4);
+      processedImages.push(...frames);
+    } else if (file.type.startsWith('image/')) {
+      processedImages.push(await compressImage(file));
+    }
+  }
+
+  const payload = {
+    staffName: 'Vishal', // Apne app ke logged-in user variable se replace karein
+    brand: 'boAt',       // Selected Brand dropdown value
+    rack: 'Rack-A1',     // Selected Rack dropdown value
+    images: processedImages,
+    sealedCartonNotes: '' // Optional: e.g. "2 sealed master cartons of Airdopes 141 (20 pcs each)"
+  };
+
+  // Agar frontend GAS HtmlService par hai:
+  google.script.run
+    .withSuccessHandler(renderReport)
+    .withFailureHandler(err => alert('Error: ' + err.message))
+    .runGeminiStockAudit(payload);
+}
+
+function renderReport(res) {
+  if (!res.success) return alert(res.message);
+  let html = '<table border="1" style="width:100%; border-collapse:collapse;"><tr><th>Item</th><th>Tally</th><th>AI Count</th><th>Diff</th><th>Status</th></tr>';
+  res.report.forEach(r => {
+    const color = r.status === 'MATCH' ? '#d4edda' : '#f8d7da';
+    html += `<tr style="background:${color}"><td>${r.itemName}</td><td>${r.tallyQty}</td><td>${r.aiQty}</td><td>${r.diff}</td><td><b>${r.status}</b><br><small>${r.notes}</small></td></tr>`;
+  });
+  html += '</table>';
+  document.getElementById('auditResult').innerHTML = html;
+}
+</script>
