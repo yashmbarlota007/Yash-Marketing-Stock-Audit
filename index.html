@@ -14,12 +14,13 @@
     button { width: 100%; padding: 13px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; margin-top: 8px; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-accent { background: var(--accent); }
-    .btn-danger { background: var(--danger); }
+    .btn-danger { background: #ef4444; }
     .btn-outline { background: #f8fafc; color: var(--primary); border: 1px solid #cbd5e1; }
     .hidden { display: none !important; }
     .scan-list { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; max-height: 250px; overflow-y: auto; margin-bottom: 15px; font-size: 14px; }
     .scan-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding: 8px 0; }
     .target-box { background: #dbeafe; border-left: 4px solid #2563eb; padding: 10px; margin-bottom: 14px; border-radius: 4px; font-weight: bold; text-align: center; color: #1e3a8a; }
+    .auto-pill { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 9px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; margin-bottom: 10px; text-align: center; }
     .status-msg { text-align: center; margin-top: 10px; font-weight: bold; font-size: 14px; }
     .camera-btn { display: block; background: #0f172a; color: white; padding: 16px; text-align: center; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 12px; font-size: 17px; box-shadow: 0 4px 6px rgb(0 0 0 / 0.15); }
     .camera-btn:active { background: #1e293b; }
@@ -33,11 +34,12 @@
     .media-btn-row { display: flex; gap: 8px; margin: 10px 0; }
     .media-btn { flex: 1; text-align: center; padding: 12px 8px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; border: 1.5px dashed #2563eb; background: #eff6ff; color: #1e40af; }
     .media-queue { font-size: 13px; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .ai-summary { display: flex; gap: 6px; margin: 12px 0 8px; font-size: 12px; font-weight: bold; text-align: center; }
+    .detected-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-top: 12px; text-align: center; }
+    .ai-summary { display: flex; gap: 6px; margin: 8px 0; font-size: 12px; font-weight: bold; text-align: center; }
     .ai-chip { flex: 1; padding: 6px; border-radius: 6px; }
+    .chip-total { background: #e0e7ff; color: #1e3a8a; }
     .chip-match { background: #dcfce7; color: #166534; }
-    .chip-short { background: #fee2e2; color: #991b1b; }
-    .chip-excess { background: #fef3c7; color: #92400e; }
+    .chip-mismatch { background: #fee2e2; color: #991b1b; }
     .table-wrap { overflow-x: auto; margin-top: 8px; }
     table.audit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     table.audit-table th, table.audit-table td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; vertical-align: top; }
@@ -91,12 +93,11 @@
       </div>
     </div>
 
-    <!-- TAB 2: GEMINI AI PHOTO / VIDEO AUDIT -->
+    <!-- TAB 2: GEMINI AI AUTO-DETECT PHOTO / VIDEO AUDIT -->
     <div id="aiModeSection" class="hidden">
-      <label class="field-label">Brand (Auto-filled from target)</label>
-      <input type="text" id="aiBrand" placeholder="e.g., boAt, Portronics">
+      <div class="auto-pill">✨ Auto-Detect Active — Photo upload karein, AI khud brand, model &amp; Tally stock match karega</div>
 
-      <label class="field-label">Rack / Shelf (Optional)</label>
+      <label class="field-label">Rack / Shelf Location (Optional)</label>
       <input type="text" id="aiRack" placeholder="e.g., Rack-A1">
 
       <label class="field-label">Sealed Carton Notes (Optional)</label>
@@ -116,8 +117,8 @@
         <button type="button" class="btn-outline" style="width:auto; padding:4px 10px; margin:0; font-size:12px;" onclick="clearSelectedMedia()">Clear</button>
       </div>
 
-      <button id="aiSubmitBtn" class="btn-accent" onclick="submitAiAudit()">🤖 Scan & Match with Tally</button>
-      <div id="aiStatusMsg" class="status-msg">Add 1–3 clear rack photos (or a short 5–10s slow video).</div>
+      <button id="aiSubmitBtn" class="btn-accent" onclick="submitAiAudit()">🤖 Auto-Scan &amp; Match with Tally</button>
+      <div id="aiStatusMsg" class="status-msg">Add 1–3 clear photos (or a short 5–10s slow video).</div>
 
       <div id="auditResult"></div>
     </div>
@@ -133,7 +134,6 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbyOXRMn9g6L3Vcy5JKbVYUUdR7svaz9gzDrbut2qk_7afP73Ks6AetA0fpCdunYAAoJQg/exec";
 
     let currentUser = "";
-    let currentBrand = "";
     let localScans = {};
     let audioCtx = null;
     let html5QrCode = null;
@@ -224,12 +224,7 @@
     async function fetchSchedule() {
       const res = await callAPI({ action: "getSchedule" });
       if (res.success) {
-        currentBrand = res.brand || "";
-        document.getElementById('targetBox').innerHTML = `🎯 Target for ${escapeHtml(res.day)}: <br><span style="font-size:18px;">${escapeHtml(currentBrand)}</span>`;
-        const aiBrandInput = document.getElementById('aiBrand');
-        if (aiBrandInput && !aiBrandInput.value) {
-          aiBrandInput.value = currentBrand;
-        }
+        document.getElementById('targetBox').innerHTML = `🎯 Target for ${escapeHtml(res.day)}: <br><span style="font-size:18px;">${escapeHtml(res.brand || "All Brands")}</span>`;
       }
     }
 
@@ -312,7 +307,7 @@
       callAPI({ action: "submitLiveScan", barcode: decodedText, userName: currentUser })
         .then(res => {
           if (res.success) {
-            let displayName = `${res.brand} ${res.itemName}`;
+            let displayName = `${res.brand} ${res.itemName}`.trim();
             if (res.itemName === "Unknown Item") displayName = res.barcode;
             localScans[decodedText].name = displayName;
             updateUIList();
@@ -341,14 +336,14 @@
       }
     }
 
-    // --- GEMINI AI PHOTO / VIDEO AUDIT ---
+    // --- GEMINI AI AUTO-DETECT PHOTO / VIDEO AUDIT ---
     function handleMediaSelect(input) {
       const newFiles = Array.from(input.files || []);
       if (newFiles.length) {
         selectedAiFiles.push(...newFiles);
         updateMediaQueueUI();
       }
-      input.value = ""; // Allows taking multiple camera photos one after another
+      input.value = "";
     }
 
     function clearSelectedMedia() {
@@ -380,7 +375,7 @@
           canvas.height = Math.round(img.height * scale);
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
           URL.revokeObjectURL(objectUrl);
-          resolve(canvas.toDataURL('image/jpeg', 0.75));
+          resolve(canvas.toDataURL('image/jpeg', 0.78));
         };
         img.onerror = () => {
           URL.revokeObjectURL(objectUrl);
@@ -421,7 +416,7 @@
               await new Promise((resSeek, rejSeek) => {
                 video.onseeked = () => {
                   ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-                  frames.push(canvas.toDataURL('image/jpeg', 0.75));
+                  frames.push(canvas.toDataURL('image/jpeg', 0.78));
                   resSeek();
                 };
                 video.onerror = () => rejSeek(new Error("Video frame seek failed."));
@@ -452,7 +447,7 @@
 
       btn.disabled = true;
       resultDiv.innerHTML = "";
-      statusMsg.innerHTML = `<span style="color:#2563eb;">Preparing & compressing media... ⏳</span>`;
+      statusMsg.innerHTML = `<span style="color:#2563eb;">Preparing &amp; compressing media... ⏳</span>`;
 
       try {
         const processedImages = [];
@@ -469,12 +464,12 @@
           throw new Error("Koi valid photo ya video nahi mili.");
         }
 
-        statusMsg.innerHTML = `<span style="color:#f59e0b;">Scanning ${processedImages.length} frame(s) with Gemini AI... (5–20 sec)</span>`;
+        statusMsg.innerHTML = `<span style="color:#f59e0b;">Auto-detecting products &amp; matching Tally (${processedImages.length} frame)...</span>`;
 
         const payload = {
           action: "runGeminiStockAudit",
+          autoDetect: true,
           staffName: currentUser || "Staff",
-          brand: document.getElementById('aiBrand').value.trim() || currentBrand,
           rack: document.getElementById('aiRack').value.trim(),
           sealedCartonNotes: document.getElementById('aiNotes').value.trim(),
           images: processedImages
@@ -483,7 +478,7 @@
         const res = await callAPI(payload);
 
         if (res.success) {
-          statusMsg.innerHTML = `<span style="color:#10b981;">✅ AI Audit complete & saved to Sheet!</span>`;
+          statusMsg.innerHTML = `<span style="color:#10b981;">✅ Auto-Audit complete &amp; saved to Sheet!</span>`;
           renderReport(res);
           clearSelectedMedia();
         } else {
@@ -499,45 +494,56 @@
     function renderReport(res) {
       const report = res.report || [];
       const unmatched = res.unmatched || [];
+      const brandsLabel = (res.detectedBrands && res.detectedBrands.length)
+        ? res.detectedBrands.join(', ')
+        : 'Auto-Detected';
 
       const matchCount = report.filter(r => r.status === 'MATCH').length;
-      const shortCount = report.filter(r => r.status.startsWith('SHORT')).length;
-      const excessCount = report.filter(r => r.status.startsWith('EXCESS')).length;
+      const mismatchCount = report.filter(r => r.status !== 'MATCH').length;
 
       let html = `
+        <div class="detected-banner">🔍 Auto-Detected Brand(s): ${escapeHtml(brandsLabel)}</div>
         <div class="ai-summary">
-          <div class="ai-chip chip-match">Match: ${matchCount}</div>
-          <div class="ai-chip chip-short">Short: ${shortCount}</div>
-          <div class="ai-chip chip-excess">Excess: ${excessCount}</div>
-        </div>
-        <div class="table-wrap">
-          <table class="audit-table">
-            <thead>
-              <tr><th>Item</th><th>Tally</th><th>AI</th><th>Diff</th><th>Status</th></tr>
-            </thead>
-            <tbody>`;
+          <div class="ai-chip chip-total">Matched SKUs: ${report.length}</div>
+          <div class="ai-chip chip-match">Tally OK: ${matchCount}</div>
+          <div class="ai-chip chip-mismatch">Diff: ${mismatchCount}</div>
+        </div>`;
 
-      report.forEach(r => {
-        let bg = '#fee2e2';
-        if (r.status === 'MATCH') bg = '#dcfce7';
-        else if (r.status.startsWith('EXCESS')) bg = '#fef3c7';
+      if (report.length > 0) {
+        html += `
+          <div class="table-wrap">
+            <table class="audit-table">
+              <thead>
+                <tr><th>Item (Sheet)</th><th>Tally</th><th>AI</th><th>Diff</th><th>Status</th></tr>
+              </thead>
+              <tbody>`;
 
-        html += `<tr style="background:${bg}">
-          <td><b>${escapeHtml(r.itemName)}</b><br><small>${escapeHtml(r.colour)}</small></td>
-          <td>${Number(r.tallyQty) || 0}</td>
-          <td>${Number(r.aiQty) || 0}</td>
-          <td>${Number(r.diff) || 0}</td>
-          <td><b>${escapeHtml(r.status)}</b>${r.notes ? `<br><small>${escapeHtml(r.notes)}</small>` : ''}</td>
-        </tr>`;
-      });
+        report.forEach(r => {
+          let bg = '#fee2e2';
+          if (r.status === 'MATCH') bg = '#dcfce7';
+          else if (r.status.startsWith('EXCESS')) bg = '#fef3c7';
 
-      html += `</tbody></table></div>`;
+          const diffNum = Number(r.diff) || 0;
+          const diffStr = diffNum > 0 ? `+${diffNum}` : `${diffNum}`;
+
+          html += `<tr style="background:${bg}">
+            <td><b>${escapeHtml(r.itemName)}</b>${r.colour ? `<br><small>Colour: ${escapeHtml(r.colour)}</small>` : ''}</td>
+            <td>${Number(r.tallyQty) || 0}</td>
+            <td>${Number(r.aiQty) || 0}</td>
+            <td><b>${diffStr}</b></td>
+            <td><b>${escapeHtml(r.status)}</b>${r.notes ? `<br><small>${escapeHtml(r.notes)}</small>` : ''}</td>
+          </tr>`;
+        });
+
+        html += `</tbody></table></div>`;
+      }
 
       if (unmatched.length > 0) {
         html += `<div style="margin-top:12px; font-size:12px; background:#fff7ed; border:1px solid #fdba74; padding:8px; border-radius:8px;">
-          <b>⚠️ Catalog ke bahar dikhe items:</b><ul style="margin:6px 0 0; padding-left:18px;">`;
+          <b>⚠️ ${escapeHtml(res.sourceSheet || 'ItemMaster')} me exact match nahi mila:</b>
+          <ul style="margin:6px 0 0; padding-left:18px;">`;
         unmatched.forEach(u => {
-          html += `<li>${escapeHtml(u.visible_label)} — Qty: ${Number(u.counted_qty) || 0}</li>`;
+          html += `<li><b>${escapeHtml(u.visible_label)}</b> — AI Qty: ${Number(u.counted_qty) || 0}</li>`;
         });
         html += `</ul></div>`;
       }
