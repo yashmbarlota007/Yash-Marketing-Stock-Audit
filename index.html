@@ -509,6 +509,16 @@
           <div class="ai-chip chip-mismatch">Diff: ${mismatchCount}</div>
         </div>`;
 
+            const statsLine = res.totalCatalogRows
+        ? `<div style="font-size:11px; color:#475569; text-align:center; margin-top:4px;">Sirf photo ke products tally hue — ${Number(res.candidatesChecked) || 0} matching rows checked (out of ${Number(res.totalCatalogRows)} SKUs)</div>`
+        : '';
+
+      let html = `
+        <div class="detected-banner">🔍 Auto-Detected Brand(s): ${escapeHtml(brandsLabel)}</div>
+        ${statsLine}
+        <div class="ai-summary">
+
+
       if (report.length > 0) {
         html += `
           <div class="table-wrap">
