@@ -178,7 +178,7 @@
 
     <!-- TAB 2: GEMINI AI LIVE CAMERA MULTI-SHOT AUDIT (GALLERY BLOCKED) -->
     <div id="aiModeSection" class="hidden">
-      <div class="auto-pill">✨ 1600px Crisp Scan + Visual Proof — Table par 6–10 boxes rakhein aur live batch click karein</div>
+      <div class="auto-pill">✨ 1600px Crisp Scan + Visual Proof — Table par 6–10 seedhe boxes rakhein aur live batch click karein</div>
       <div class="lock-pill">🔒 Anti-Fraud Mode: Sirf In-App Live Camera allowed hai (Gallery upload disabled)</div>
 
       <label class="field-label">Rack / Table Location (Optional)</label>
@@ -225,7 +225,7 @@
 
     <div class="cam-stage">
       <video id="liveCamVideo" autoplay playsinline muted></video>
-      <div class="cam-guide-banner">Table par 6–10 boxes flat rakhein • Labels seedhe rakhein</div>
+      <div class="cam-guide-banner">Table par 6–10 boxes seedhe (upright) rakhein • Sideways mat rakhein</div>
       <div id="camFlashFx" class="cam-flash-fx"></div>
       <div id="camErrorBox" class="cam-error-box hidden"></div>
     </div>
@@ -253,7 +253,7 @@
 
   <script>
     // ==========================================
-    // 🔗 API CONNECTION (V3.6 BACKEND)
+    // 🔗 API CONNECTION (V3.6.1 BACKEND)
     // ==========================================
     const API_URL = "https://script.google.com/macros/s/AKfycbyZkCK8Sn10Yqw1WkdDnpXUEmKwUVdpNziPrZQAWx0t5xqnzzO9quNWFdp9MfyOEdAb6A/exec";
 
@@ -535,7 +535,6 @@
       }
 
       try {
-        // Request rear camera at high resolution for crisp 1600px captures
         const constraints = {
           audio: false,
           video: {
@@ -548,7 +547,6 @@
         try {
           aiCameraStream = await navigator.mediaDevices.getUserMedia(constraints);
         } catch (primaryErr) {
-          // Fallback to default camera if exact HD constraint is rejected
           aiCameraStream = await navigator.mediaDevices.getUserMedia({
             audio: false,
             video: { facingMode: "environment" }
@@ -561,7 +559,6 @@
         const tracks = aiCameraStream.getVideoTracks();
         aiVideoTrack = tracks && tracks.length ? tracks[0] : null;
 
-        // Enable Torch button only if hardware supports it
         if (aiVideoTrack && typeof aiVideoTrack.getCapabilities === 'function') {
           try {
             const caps = aiVideoTrack.getCapabilities();
@@ -601,7 +598,6 @@
         return;
       }
 
-      // 1600px High-Clarity Compression (respects both portrait & landscape)
       const srcW = video.videoWidth;
       const srcH = video.videoHeight;
       const maxSide = Math.max(srcW, srcH);
@@ -626,7 +622,6 @@
         height: outH
       });
 
-      // Visual shutter flash + soft beep feedback
       const flashEl = document.getElementById('camFlashFx');
       flashEl.classList.add('active');
       setTimeout(() => flashEl.classList.remove('active'), 110);
@@ -815,7 +810,7 @@
       }
     }
 
-    // --- CANVAS PROOF RENDERER (BOXES + BUILT-IN #1/#2 LEGEND FOOTER + SHARE) ---
+    // --- CANVAS PROOF RENDERER (PER-PHOTO CLEAN LEGEND + BOXES + SHARE) ---
     function wrapCanvasText(ctx, text, maxWidth) {
       const words = String(text || '').split(/\s+/);
       const lines = [];
@@ -895,6 +890,12 @@
           });
         });
 
+        // Sirf is photo mein marked items ka legend nikalo
+        const badgesInThisImage = new Set(boxesForThisImage.map(b => b.badgeNo));
+        const itemsForThisLegend = badgesInThisImage.size > 0
+          ? visualItems.filter(item => badgesInThisImage.has(item.badgeNo))
+          : (processedImages.length === 1 ? visualItems : []);
+
         const caption = document.createElement('div');
         caption.className = 'canvas-caption';
         caption.innerHTML = `<span>📸 Photo ${imgIdx + 1} — Marked Proof (Tap to zoom)</span><span>${boxesForThisImage.length} box(es) marked</span>`;
@@ -931,7 +932,7 @@
           const tempCtx = canvas.getContext('2d');
           tempCtx.font = `bold ${rowFont}px Inter, Arial, sans-serif`;
 
-          const legendRows = visualItems.map(item => {
+          const legendRows = itemsForThisLegend.map(item => {
             const statusSuffix = item.type === 'matched'
               ? ` | Tally: ${item.tallyQty}, AI: ${item.aiQty} (${item.status})`
               : ` | AI: ${item.aiQty} (UNLISTED)`;
@@ -945,9 +946,13 @@
           });
 
           let footerHeight = pad + headerFont + Math.round(pad * 0.7);
-          legendRows.forEach(r => {
-            footerHeight += Math.max(pillH, r.lines.length * lineH) + Math.round(pad * 0.55);
-          });
+          if (legendRows.length > 0) {
+            legendRows.forEach(r => {
+              footerHeight += Math.max(pillH, r.lines.length * lineH) + Math.round(pad * 0.55);
+            });
+          } else {
+            footerHeight += lineH + Math.round(pad * 0.5);
+          }
           footerHeight += Math.round(pad * 0.5);
 
           canvas.width = baseW;
@@ -995,36 +1000,42 @@
             ctx.fillText(label, badgeX + padX, badgeY + badgeH / 2 + 1);
           });
 
-          // 3. Embedded #1 / #2 Legend Strip at bottom
+          // 3. Per-Photo Clean Legend Strip at bottom
           ctx.fillStyle = '#0B1F4B';
           ctx.fillRect(0, baseH, baseW, footerHeight);
 
           ctx.fillStyle = '#93c5fd';
           ctx.font = `bold ${headerFont}px Inter, Arial, sans-serif`;
           ctx.textBaseline = 'top';
-          ctx.fillText('YASH MARKETING — LIVE AI AUDIT KEY (#1, #2...)', pad, baseH + pad);
+          ctx.fillText(`YASH MARKETING — PHOTO ${imgIdx + 1} AUDIT KEY`, pad, baseH + pad);
 
           let curY = baseH + pad + headerFont + Math.round(pad * 0.7);
-          legendRows.forEach(r => {
-            ctx.fillStyle = r.color;
-            ctx.fillRect(pad, curY, pillW, pillH);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = `bold ${rowFont}px Inter, Arial, sans-serif`;
-            ctx.textBaseline = 'middle';
-            const bTxt = `#${r.badgeNo}`;
-            const bTxtW = ctx.measureText(bTxt).width;
-            ctx.fillText(bTxt, pad + (pillW - bTxtW) / 2, curY + pillH / 2 + 1);
-
-            ctx.fillStyle = '#f8fafc';
+          if (legendRows.length === 0) {
+            ctx.fillStyle = '#cbd5e1';
             ctx.font = `600 ${rowFont}px Inter, Arial, sans-serif`;
-            ctx.textBaseline = 'top';
-            r.lines.forEach((ln, li) => {
-              ctx.fillText(ln, pad + pillW + 12, curY + li * lineH + 2);
-            });
+            ctx.fillText('Is photo mein koi box mark nahi hua.', pad, curY);
+          } else {
+            legendRows.forEach(r => {
+              ctx.fillStyle = r.color;
+              ctx.fillRect(pad, curY, pillW, pillH);
 
-            curY += Math.max(pillH, r.lines.length * lineH) + Math.round(pad * 0.55);
-          });
+              ctx.fillStyle = '#ffffff';
+              ctx.font = `bold ${rowFont}px Inter, Arial, sans-serif`;
+              ctx.textBaseline = 'middle';
+              const bTxt = `#${r.badgeNo}`;
+              const bTxtW = ctx.measureText(bTxt).width;
+              ctx.fillText(bTxt, pad + (pillW - bTxtW) / 2, curY + pillH / 2 + 1);
+
+              ctx.fillStyle = '#f8fafc';
+              ctx.font = `600 ${rowFont}px Inter, Arial, sans-serif`;
+              ctx.textBaseline = 'top';
+              r.lines.forEach((ln, li) => {
+                ctx.fillText(ln, pad + pillW + 12, curY + li * lineH + 2);
+              });
+
+              curY += Math.max(pillH, r.lines.length * lineH) + Math.round(pad * 0.55);
+            });
+          }
         };
         img.src = imgSrc;
       });
@@ -1110,7 +1121,7 @@
           <div class="ai-chip chip-mismatch">Diff: ${mismatchCount}</div>
         </div>`;
 
-      // 1. Visual Proof Photo (with embedded #1/#2 Legend + Share/Zoom/Save)
+      // 1. Visual Proof Photo (with per-photo clean #1/#2 Legend + Share/Zoom/Save)
       if (processedImages && processedImages.length > 0) {
         html += `
           <div class="proof-section">
