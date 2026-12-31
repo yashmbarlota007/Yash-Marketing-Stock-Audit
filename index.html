@@ -2,82 +2,130 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Yash Marketing - Audit OS</title>
   <style>
-    :root { --primary: #0f172a; --accent: #2563eb; --bg: #f1f5f9; --text: #0f172a; --card: #ffffff; --success: #10b981; --danger: #ef4444; }
+    :root {
+      --primary: #0B1F4B;
+      --accent: #1245A8;
+      --crimson: #E60000;
+      --bg: #F4F6F9;
+      --text: #222222;
+      --card: #FFFFFF;
+      --success: #10b981;
+      --danger: #E60000;
+    }
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; display: flex; justify-content: center; }
-    .container { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgb(0 0 0 / 0.1); width: 100%; max-width: 480px; box-sizing: border-box; }
+    .container { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgb(11 31 75 / 0.08); width: 100%; max-width: 480px; box-sizing: border-box; }
     h2, h3 { text-align: center; color: var(--primary); margin-top: 0; }
-    input[type="text"], input[type="password"], textarea { width: 100%; padding: 12px; margin: 6px 0 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 15px; font-family: inherit; }
+    input[type="text"], input[type="password"], textarea { width: 100%; padding: 12px; margin: 6px 0 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 15px; font-family: inherit; color: var(--text); }
     label.field-label { display: block; font-size: 12px; font-weight: bold; color: #475569; margin-top: 6px; }
     button { width: 100%; padding: 13px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; margin-top: 8px; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-accent { background: var(--accent); }
-    .btn-danger { background: #ef4444; }
+    .btn-danger { background: var(--crimson); }
     .btn-outline { background: #f8fafc; color: var(--primary); border: 1px solid #cbd5e1; }
     .hidden { display: none !important; }
     .scan-list { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; max-height: 250px; overflow-y: auto; margin-bottom: 15px; font-size: 14px; }
     .scan-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding: 8px 0; }
-    .target-box { background: #dbeafe; border-left: 4px solid #2563eb; padding: 10px; margin-bottom: 14px; border-radius: 4px; font-weight: bold; text-align: center; color: #1e3a8a; }
-    .auto-pill { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 9px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; margin-bottom: 10px; text-align: center; }
+    .target-box { background: #eff6ff; border-left: 4px solid var(--accent); padding: 10px; margin-bottom: 14px; border-radius: 6px; font-weight: bold; text-align: center; color: var(--primary); }
+    .auto-pill { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 9px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; margin-bottom: 10px; text-align: center; }
+    .lock-pill { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 7px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; margin-bottom: 10px; text-align: center; }
     .status-msg { text-align: center; margin-top: 10px; font-weight: bold; font-size: 14px; }
-    .camera-btn { display: block; background: #0f172a; color: white; padding: 16px; text-align: center; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 12px; font-size: 17px; box-shadow: 0 4px 6px rgb(0 0 0 / 0.15); }
-    .camera-btn:active { background: #1e293b; }
+    .camera-btn { display: block; background: var(--primary); color: white; padding: 16px; text-align: center; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 12px; font-size: 16px; box-shadow: 0 4px 6px rgb(11 31 75 / 0.15); }
+    .camera-btn:active { opacity: 0.9; }
 
     /* Mode Switcher Tabs */
     .mode-tabs { display: flex; gap: 8px; margin-bottom: 15px; }
     .mode-tab { flex: 1; margin-top: 0; padding: 10px 8px; font-size: 13px; background: #e2e8f0; color: #334155; border-radius: 8px; }
     .mode-tab.active { background: var(--primary); color: #ffffff; }
 
-    /* AI Upload Area & Large Pre-Scan Preview */
-    .media-btn-row { display: flex; gap: 8px; margin: 10px 0; }
-    .media-btn { flex: 1; text-align: center; padding: 12px 8px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; border: 1.5px dashed #2563eb; background: #eff6ff; color: #1e40af; }
+    /* Live Camera Trigger & Pre-Scan Preview */
+    .live-cam-trigger { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 15px 12px; margin: 10px 0; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; border: 2px dashed var(--accent); background: #eff6ff; color: var(--primary); box-sizing: border-box; }
+    .live-cam-trigger:active { background: #dbeafe; }
     .media-queue { font-size: 13px; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .preview-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
     .preview-card { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px; }
-    .preview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: #334155; }
+    .preview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: #334155; gap: 6px; }
     .preview-remove-btn { width: auto; margin: 0; padding: 4px 9px; font-size: 11px; background: #fee2e2; color: #b91c1c; border-radius: 6px; }
-    .preview-media { width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; background: #0f172a; display: block; cursor: zoom-in; }
+    .preview-media { width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; background: #0B1F4B; display: block; cursor: zoom-in; }
+
+    /* Fullscreen In-App Live Multi-Shot Camera Modal */
+    .cam-modal { position: fixed; inset: 0; background: #000000; z-index: 9500; display: flex; flex-direction: column; }
+    .cam-top-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: rgba(11, 31, 75, 0.92); color: #ffffff; z-index: 2; gap: 8px; }
+    .cam-counter-badge { background: var(--crimson); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .cam-top-actions { display: flex; gap: 6px; align-items: center; }
+    .cam-mini-btn { width: auto; margin: 0; padding: 7px 11px; font-size: 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
+    .cam-mini-btn.torch-on { background: #f59e0b; color: #0B1F4B; border-color: #f59e0b; }
+
+    .cam-stage { position: relative; flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #000; }
+    #liveCamVideo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cam-guide-banner { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: rgba(11, 31, 75, 0.78); color: #f8fafc; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 999px; white-space: nowrap; max-width: 92%; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+    .cam-flash-fx { position: absolute; inset: 0; background: #ffffff; opacity: 0; pointer-events: none; transition: opacity 140ms ease-out; }
+    .cam-flash-fx.active { opacity: 0.75; transition: none; }
+    .cam-error-box { position: absolute; inset: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(11, 31, 75, 0.94); color: #fff; border-radius: 12px; padding: 20px; font-size: 14px; line-height: 1.5; }
+
+    .cam-bottom-panel { background: #0B1F4B; padding: 10px 12px 16px; display: flex; flex-direction: column; gap: 10px; z-index: 2; }
+    .cam-thumb-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; min-height: 54px; align-items: center; }
+    .cam-thumb-empty { color: #94a3b8; font-size: 12px; width: 100%; text-align: center; }
+    .cam-thumb-item { position: relative; flex: 0 0 auto; width: 54px; height: 54px; border-radius: 7px; overflow: hidden; border: 2px solid #38bdf8; background: #000; }
+    .cam-thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cam-thumb-num { position: absolute; bottom: 0; left: 0; background: rgba(11, 31, 75, 0.85); color: #fff; font-size: 10px; font-weight: 800; padding: 1px 4px; }
+    .cam-thumb-del { position: absolute; top: 0; right: 0; width: 18px; height: 18px; margin: 0; padding: 0; font-size: 10px; line-height: 18px; background: var(--crimson); color: #fff; border-radius: 0 0 0 5px; }
+
+    .cam-controls-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .cam-side-btn { flex: 1; margin: 0; padding: 12px 10px; font-size: 13px; border-radius: 10px; }
+    .cam-cancel-btn { background: #334155; color: #fff; }
+    .cam-done-btn { background: #10b981; color: #fff; }
+    .cam-shutter-btn { flex: 0 0 70px; width: 70px; height: 70px; margin: 0; padding: 0; border-radius: 50%; background: #ffffff; border: 5px solid #cbd5e1; color: var(--primary); font-size: 24px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px rgba(255,255,255,0.25); }
+    .cam-shutter-btn:active { transform: scale(0.93); background: #e2e8f0; }
 
     /* Report Summary & Table */
-    .detected-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-top: 12px; text-align: center; }
+    .detected-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: var(--primary); padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-top: 12px; text-align: center; }
     .ai-summary { display: flex; gap: 6px; margin: 8px 0; font-size: 12px; font-weight: bold; text-align: center; }
     .ai-chip { flex: 1; padding: 6px; border-radius: 6px; }
-    .chip-total { background: #e0e7ff; color: #1e3a8a; }
+    .chip-total { background: #e0e7ff; color: var(--primary); }
     .chip-match { background: #dcfce7; color: #166534; }
     .chip-mismatch { background: #fee2e2; color: #991b1b; }
     .table-wrap { overflow-x: auto; margin-top: 8px; }
     table.audit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     table.audit-table th, table.audit-table td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; vertical-align: top; }
-    table.audit-table th { background: #0f172a; color: #fff; }
+    table.audit-table th { background: var(--primary); color: #fff; }
 
-    /* Visual Proof Canvas, Share Bar & Explanation Cards */
+    /* Visual Proof Canvas, Share Bar & Collapsible Explanation */
     .badge-pill { display: inline-block; color: #fff; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 999px; margin-right: 5px; vertical-align: middle; }
     .proof-section { margin-top: 14px; }
-    .proof-title { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+    .proof-title { font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
     .canvas-card { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px; margin-bottom: 10px; }
     .canvas-caption { font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; display: flex; justify-content: space-between; }
-    .proof-canvas { width: 100%; height: auto; border-radius: 6px; display: block; background: #0f172a; cursor: zoom-in; }
+    .proof-canvas { width: 100%; height: auto; border-radius: 6px; display: block; background: var(--primary); cursor: zoom-in; }
     .proof-actions { display: flex; gap: 6px; margin-top: 8px; }
     .proof-action-btn { flex: 1; margin-top: 0; padding: 9px 6px; font-size: 12px; border-radius: 7px; }
     .btn-share { background: #10b981; color: #ffffff; }
-    .btn-zoom { background: #0f172a; color: #ffffff; }
-    .btn-save { background: #e2e8f0; color: #0f172a; }
+    .btn-zoom { background: var(--primary); color: #ffffff; }
+    .btn-save { background: #e2e8f0; color: var(--primary); }
 
-    .explain-card { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; border-radius: 8px; padding: 10px; margin-bottom: 8px; font-size: 12px; line-height: 1.45; }
-    .explain-head { font-weight: 700; color: #0f172a; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .explain-card { background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px; margin-bottom: 8px; font-size: 12px; line-height: 1.45; }
+    .explain-head { font-weight: 700; color: var(--primary); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
     .explain-row { margin-top: 4px; color: #334155; }
-    .explain-row b { color: #0f172a; }
+    .explain-row b { color: var(--primary); }
     .conf-tag { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
     .conf-HIGH { background: #dcfce7; color: #166534; }
     .conf-MEDIUM { background: #fef3c7; color: #92400e; }
     .conf-LOW { background: #fee2e2; color: #991b1b; }
 
-    /* Fullscreen Zoom Lightbox */
-    .zoom-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.94); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; box-sizing: border-box; }
+    /* Collapsible Audit Explanation (Default Collapsed) */
+    details.explain-accordion { margin-top: 14px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; overflow: hidden; }
+    details.explain-accordion summary { list-style: none; cursor: pointer; padding: 11px 12px; font-size: 13px; font-weight: 800; color: var(--primary); display: flex; justify-content: space-between; align-items: center; background: #eff6ff; user-select: none; }
+    details.explain-accordion summary::-webkit-details-marker { display: none; }
+    details.explain-accordion summary::after { content: '▼ Show'; font-size: 11px; font-weight: 700; color: var(--accent); background: #ffffff; padding: 3px 9px; border-radius: 999px; border: 1px solid #bfdbfe; }
+    details.explain-accordion[open] summary::after { content: '▲ Hide'; }
+    .explain-body { padding: 10px; border-top: 1px solid #cbd5e1; }
+
+    /* Fullscreen Image Zoom Modal */
+    .zoom-modal { position: fixed; inset: 0; background: rgba(11, 31, 75, 0.95); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; box-sizing: border-box; }
     .zoom-modal-bar { width: 100%; max-width: 720px; display: flex; justify-content: space-between; align-items: center; color: #ffffff; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
-    .zoom-close-btn { width: auto; margin: 0; padding: 7px 14px; background: #ef4444; color: #ffffff; border-radius: 8px; font-size: 13px; }
+    .zoom-close-btn { width: auto; margin: 0; padding: 7px 14px; background: var(--crimson); color: #ffffff; border-radius: 8px; font-size: 13px; }
     .zoom-modal img { max-width: 100%; max-height: 82vh; object-fit: contain; border-radius: 8px; background: #000; }
   </style>
   <script src="https://unpkg.com/html5-qrcode"></script>
@@ -90,7 +138,7 @@
     <input type="text" id="empId" placeholder="Employee ID">
     <input type="password" id="empPass" placeholder="PIN">
     <button class="btn-accent" onclick="doLogin()">Secure Login</button>
-    <div id="loginMsg" class="status-msg" style="color: #ef4444;"></div>
+    <div id="loginMsg" class="status-msg" style="color: #E60000;"></div>
   </div>
 
   <!-- MAIN AUDIT SECTION -->
@@ -105,7 +153,7 @@
     <!-- MODE TABS -->
     <div class="mode-tabs">
       <button id="tabBarcode" class="mode-tab active" onclick="switchMode('barcode')">📊 Barcode / Gun</button>
-      <button id="tabAI" class="mode-tab" onclick="switchMode('ai')">🤖 AI Photo / Video</button>
+      <button id="tabAI" class="mode-tab" onclick="switchMode('ai')">📸 AI Live Audit</button>
     </div>
 
     <!-- TAB 1: EXISTING BARCODE + HARDWARE SCANNER -->
@@ -128,40 +176,70 @@
       </div>
     </div>
 
-    <!-- TAB 2: GEMINI AI AUTO-DETECT PHOTO / VIDEO AUDIT -->
+    <!-- TAB 2: GEMINI AI LIVE CAMERA MULTI-SHOT AUDIT (GALLERY BLOCKED) -->
     <div id="aiModeSection" class="hidden">
-      <div class="auto-pill">✨ Auto-Detect + Visual Proof — Upload preview, #1/#2 box marking aur direct WhatsApp share</div>
+      <div class="auto-pill">✨ 1600px Crisp Scan + Visual Proof — Table par 6–10 boxes rakhein aur live batch click karein</div>
+      <div class="lock-pill">🔒 Anti-Fraud Mode: Sirf In-App Live Camera allowed hai (Gallery upload disabled)</div>
 
-      <label class="field-label">Rack / Shelf Location (Optional)</label>
-      <input type="text" id="aiRack" placeholder="e.g., Rack-A1">
+      <label class="field-label">Rack / Table Location (Optional)</label>
+      <input type="text" id="aiRack" placeholder="e.g., Audit Table-1 / Rack-A1">
 
       <label class="field-label">Sealed Carton Notes (Optional)</label>
       <textarea id="aiNotes" rows="2" placeholder="e.g., Airdopes 141 Black: 1 sealed carton = 20 pcs"></textarea>
 
-      <input type="file" id="cameraPhotoInput" accept="image/*" capture="environment" class="hidden" onchange="handleMediaSelect(this)">
-      <input type="file" id="galleryMediaInput" accept="image/*,video/*" multiple class="hidden" onchange="handleMediaSelect(this)">
-
-      <div class="media-btn-row">
-        <div class="media-btn" onclick="document.getElementById('cameraPhotoInput').click()">📸 Take Photo</div>
-        <div class="media-btn" onclick="document.getElementById('galleryMediaInput').click()">📁 Gallery / Video</div>
-      </div>
+      <!-- LIVE CAMERA ONLY TRIGGER (NO FILE INPUT / NO GALLERY ACCESS) -->
+      <button type="button" id="openLiveCamBtn" class="live-cam-trigger" onclick="openAiLiveCamera()">
+        📸 Open Live Camera (Multi-Shot Batch)
+      </button>
 
       <div id="mediaQueueBox" class="media-queue hidden">
-        <span id="mediaQueueText">0 files selected</span>
-        <button type="button" class="btn-outline" style="width:auto; padding:4px 10px; margin:0; font-size:12px;" onclick="clearSelectedMedia()">Clear All</button>
+        <span id="mediaQueueText">0 live shot(s) ready</span>
+        <button type="button" class="btn-outline" style="width:auto; padding:4px 10px; margin:0; font-size:12px;" onclick="clearCapturedShots()">Clear All</button>
       </div>
 
-      <!-- LARGE PRE-SCAN PHOTO / VIDEO PREVIEW -->
+      <!-- LARGE PRE-SCAN LIVE PHOTO PREVIEW -->
       <div id="mediaPreviewWrap" class="preview-list hidden"></div>
 
       <button id="aiSubmitBtn" class="btn-accent" onclick="submitAiAudit()">🤖 Auto-Scan &amp; Match with Tally</button>
-      <div id="aiStatusMsg" class="status-msg">Add 1–3 clear photos (or a short 5–10s slow video).</div>
+      <div id="aiStatusMsg" class="status-msg">Live Camera khol kar 1–15 clear table photos click karein.</div>
 
       <div id="auditResult"></div>
     </div>
 
     <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e2e8f0;">
     <button class="btn-danger" onclick="finishAudit()">Submit Report to Boss</button>
+  </div>
+
+  <!-- FULLSCREEN IN-APP LIVE MULTI-SHOT CAMERA MODAL -->
+  <div id="aiCameraModal" class="cam-modal hidden">
+    <div class="cam-top-bar">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-weight:800; font-size:14px;">📸 Live Audit Camera</span>
+        <span id="camShotCounter" class="cam-counter-badge">0 / 15</span>
+      </div>
+      <div class="cam-top-actions">
+        <button type="button" id="camTorchBtn" class="cam-mini-btn hidden" onclick="toggleAiTorch()">🔦 Flash</button>
+        <button type="button" class="cam-mini-btn" onclick="closeAiLiveCamera()">✕ Close</button>
+      </div>
+    </div>
+
+    <div class="cam-stage">
+      <video id="liveCamVideo" autoplay playsinline muted></video>
+      <div class="cam-guide-banner">Table par 6–10 boxes flat rakhein • Labels seedhe rakhein</div>
+      <div id="camFlashFx" class="cam-flash-fx"></div>
+      <div id="camErrorBox" class="cam-error-box hidden"></div>
+    </div>
+
+    <div class="cam-bottom-panel">
+      <div id="camThumbStrip" class="cam-thumb-strip">
+        <div class="cam-thumb-empty">Shutter button dabakar lagatar multiple photos click karein</div>
+      </div>
+      <div class="cam-controls-row">
+        <button type="button" class="cam-side-btn cam-cancel-btn" onclick="closeAiLiveCamera()">Cancel</button>
+        <button type="button" id="camShutterBtn" class="cam-shutter-btn" onclick="captureLiveShot()" aria-label="Capture Shot">📷</button>
+        <button type="button" id="camDoneBtn" class="cam-side-btn cam-done-btn" onclick="closeAiLiveCamera()">✅ Done (0)</button>
+      </div>
+    </div>
   </div>
 
   <!-- FULLSCREEN IMAGE ZOOM MODAL -->
@@ -175,19 +253,23 @@
 
   <script>
     // ==========================================
-    // 🔗 API CONNECTION (V3.6 DEPLOYMENT)
+    // 🔗 API CONNECTION (V3.6 BACKEND)
     // ==========================================
     const API_URL = "https://script.google.com/macros/s/AKfycbyZkCK8Sn10Yqw1WkdDnpXUEmKwUVdpNziPrZQAWx0t5xqnzzO9quNWFdp9MfyOEdAb6A/exec";
 
+    const MAX_LIVE_SHOTS = 15;
+    const CAPTURE_MAX_DIMENSION = 1600;
+    const CAPTURE_JPEG_QUALITY = 0.85;
+
     const BADGE_COLORS = [
-      '#2563eb', // Blue
+      '#1245A8', // Royal Blue
       '#059669', // Green
-      '#dc2626', // Red
+      '#E60000', // Yash Crimson Red
       '#d97706', // Amber
       '#7c3aed', // Purple
       '#0891b2', // Cyan
       '#db2777', // Pink
-      '#4f46e5'  // Indigo
+      '#0B1F4B'  // Deep Navy
     ];
 
     let currentUser = "";
@@ -196,7 +278,12 @@
     let html5QrCode = null;
     let lastScannedText = "";
     let lastScanTime = 0;
-    let selectedAiFiles = []; // [{ file, url, isVideo }]
+
+    // Live Multi-Shot State
+    let capturedShots = []; // [{ dataUrl, capturedAt, width, height }]
+    let aiCameraStream = null;
+    let aiVideoTrack = null;
+    let aiTorchEnabled = false;
     let lastShareSummary = "";
 
     // --- UTILITIES ---
@@ -244,6 +331,7 @@
       if (!isBarcode) {
         stopLiveScanner();
       } else {
+        closeAiLiveCamera();
         lockScannerFocus();
       }
     }
@@ -303,22 +391,23 @@
       }
     }
 
-    function playBeep() {
-      if (!audioCtx) return;
+    function playBeep(freq = 800, durationMs = 140) {
       try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const oscillator = audioCtx.createOscillator();
         oscillator.type = 'sine';
-        oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+        oscillator.frequency.setValueAtTime(freq, audioCtx.currentTime);
         oscillator.connect(audioCtx.destination);
         oscillator.start();
-        setTimeout(() => oscillator.stop(), 150);
+        setTimeout(() => oscillator.stop(), durationMs);
       } catch (e) {}
     }
 
     // --- BARCODE LIVE CAMERA SCANNER ---
     function startLiveScanner() {
-      document.getElementById('actionMsg').innerHTML = "<span style='color:#2563eb;'>Requesting Camera Permission... ⏳</span><br><small>Keep phone 5 inches away from box</small>";
+      closeAiLiveCamera();
+      document.getElementById('actionMsg').innerHTML = "<span style='color:#1245A8;'>Requesting Camera Permission... ⏳</span><br><small>Keep phone 5 inches away from box</small>";
 
       Html5Qrcode.getCameras().then(devices => {
         if (devices && devices.length) {
@@ -352,11 +441,11 @@
             },
             () => {}
           ).catch(err => {
-            document.getElementById('actionMsg').innerHTML = `<span style="color:#ef4444;">Scanner Error: ${escapeHtml(err)}</span>`;
+            document.getElementById('actionMsg').innerHTML = `<span style="color:#E60000;">Scanner Error: ${escapeHtml(err)}</span>`;
           });
         }
       }).catch(() => {
-        document.getElementById('actionMsg').innerHTML = `<span style="color:#ef4444;">❌ Permission Denied! Please allow camera access.</span>`;
+        document.getElementById('actionMsg').innerHTML = `<span style="color:#E60000;">❌ Permission Denied! Please allow camera access.</span>`;
       });
     }
 
@@ -390,13 +479,13 @@
           } else {
             localScans[decodedText].name = "❌ Sync Failed";
             updateUIList();
-            document.getElementById('actionMsg').innerHTML = `<span style='color:#ef4444;'>Server Error: ${escapeHtml(res.message)}</span>`;
+            document.getElementById('actionMsg').innerHTML = `<span style='color:#E60000;'>Server Error: ${escapeHtml(res.message)}</span>`;
           }
         })
         .catch(() => {
           localScans[decodedText].name = "❌ Network Drop";
           updateUIList();
-          document.getElementById('actionMsg').innerHTML = `<span style='color:#ef4444;'>Connection Lost. Try again.</span>`;
+          document.getElementById('actionMsg').innerHTML = `<span style='color:#E60000;'>Connection Lost. Try again.</span>`;
         });
     }
 
@@ -411,58 +500,243 @@
       }
     }
 
-    // --- MEDIA SELECTION + LARGE PRE-SCAN PREVIEW ---
-    function handleMediaSelect(input) {
-      const newFiles = Array.from(input.files || []);
-      if (newFiles.length) {
-        newFiles.forEach(file => {
-          if (file.type.startsWith('image/') || file.type.startsWith('video/')) {
-            selectedAiFiles.push({
-              file: file,
-              url: URL.createObjectURL(file),
-              isVideo: file.type.startsWith('video/')
-            });
-          }
-        });
-        updateMediaQueueUI();
-      }
-      input.value = "";
-    }
+    // ==========================================
+    // 📸 IN-APP LIVE CAMERA MULTI-SHOT ENGINE (NO GALLERY)
+    // ==========================================
 
-    function removeSelectedMedia(index) {
-      const entry = selectedAiFiles[index];
-      if (entry && entry.url) URL.revokeObjectURL(entry.url);
-      selectedAiFiles.splice(index, 1);
-      updateMediaQueueUI();
-    }
-
-    function clearSelectedMedia() {
-      selectedAiFiles.forEach(entry => {
-        if (entry && entry.url) URL.revokeObjectURL(entry.url);
-      });
-      selectedAiFiles = [];
-      updateMediaQueueUI();
-    }
-
-    function updateMediaQueueUI() {
-      const box = document.getElementById('mediaQueueBox');
-      const txt = document.getElementById('mediaQueueText');
-      const previewWrap = document.getElementById('mediaPreviewWrap');
-
-      if (!selectedAiFiles.length) {
-        box.classList.add('hidden');
-        previewWrap.classList.add('hidden');
-        previewWrap.innerHTML = '';
+    async function openAiLiveCamera() {
+      if (capturedShots.length >= MAX_LIVE_SHOTS) {
+        alert(`Ek batch mein maximum ${MAX_LIVE_SHOTS} live photos allowed hain. Pehle is batch ko scan karein ya koi shot remove karein.`);
         return;
       }
 
-      const imgCount = selectedAiFiles.filter(e => !e.isVideo).length;
-      const vidCount = selectedAiFiles.filter(e => e.isVideo).length;
-      txt.innerText = `Selected: ${imgCount} photo(s), ${vidCount} video(s)`;
+      stopLiveScanner();
+
+      const modal = document.getElementById('aiCameraModal');
+      const video = document.getElementById('liveCamVideo');
+      const errBox = document.getElementById('camErrorBox');
+      const torchBtn = document.getElementById('camTorchBtn');
+      const shutterBtn = document.getElementById('camShutterBtn');
+
+      modal.classList.remove('hidden');
+      errBox.classList.add('hidden');
+      errBox.innerHTML = '';
+      torchBtn.classList.add('hidden');
+      torchBtn.classList.remove('torch-on');
+      aiTorchEnabled = false;
+      shutterBtn.disabled = true;
+
+      renderCameraThumbStrip();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        errBox.innerHTML = `<b>❌ Live Camera Unavailable</b><br><br>Is browser/frame mein live camera access blocked hai.<br>Upar <b>"Direct Tab me kholein"</b> par tap karein aur Chrome mein HTTPS par open karein.`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        // Request rear camera at high resolution for crisp 1600px captures
+        const constraints = {
+          audio: false,
+          video: {
+            facingMode: { ideal: "environment" },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 }
+          }
+        };
+
+        try {
+          aiCameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+        } catch (primaryErr) {
+          // Fallback to default camera if exact HD constraint is rejected
+          aiCameraStream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: { facingMode: "environment" }
+          });
+        }
+
+        video.srcObject = aiCameraStream;
+        await video.play();
+
+        const tracks = aiCameraStream.getVideoTracks();
+        aiVideoTrack = tracks && tracks.length ? tracks[0] : null;
+
+        // Enable Torch button only if hardware supports it
+        if (aiVideoTrack && typeof aiVideoTrack.getCapabilities === 'function') {
+          try {
+            const caps = aiVideoTrack.getCapabilities();
+            if (caps && caps.torch) {
+              torchBtn.classList.remove('hidden');
+            }
+          } catch (e) {}
+        }
+
+        shutterBtn.disabled = false;
+      } catch (err) {
+        errBox.innerHTML = `<b>❌ Camera Permission Denied</b><br><br>${escapeHtml(err.message || 'Camera access nahi mila')}<br><br>Browser settings mein Camera allow karein (ya Direct Tab mein kholein).`;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    async function toggleAiTorch() {
+      if (!aiVideoTrack || typeof aiVideoTrack.applyConstraints !== 'function') return;
+      const torchBtn = document.getElementById('camTorchBtn');
+      try {
+        const nextState = !aiTorchEnabled;
+        await aiVideoTrack.applyConstraints({ advanced: [{ torch: nextState }] });
+        aiTorchEnabled = nextState;
+        torchBtn.classList.toggle('torch-on', aiTorchEnabled);
+        torchBtn.innerText = aiTorchEnabled ? '🔦 Flash ON' : '🔦 Flash';
+      } catch (e) {
+        torchBtn.classList.add('hidden');
+      }
+    }
+
+    function captureLiveShot() {
+      const video = document.getElementById('liveCamVideo');
+      if (!aiCameraStream || !video || !video.videoWidth || !video.videoHeight) return;
+
+      if (capturedShots.length >= MAX_LIVE_SHOTS) {
+        alert(`Maximum ${MAX_LIVE_SHOTS} live shots complete ho chuke hain. Ab "✅ Done" dabayein.`);
+        return;
+      }
+
+      // 1600px High-Clarity Compression (respects both portrait & landscape)
+      const srcW = video.videoWidth;
+      const srcH = video.videoHeight;
+      const maxSide = Math.max(srcW, srcH);
+      const scale = Math.min(1, CAPTURE_MAX_DIMENSION / maxSide);
+      const outW = Math.round(srcW * scale);
+      const outH = Math.round(srcH * scale);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, outW, outH);
+
+      const quality = capturedShots.length >= 10 ? 0.80 : CAPTURE_JPEG_QUALITY;
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      capturedShots.push({
+        dataUrl: dataUrl,
+        capturedAt: timeStr,
+        width: outW,
+        height: outH
+      });
+
+      // Visual shutter flash + soft beep feedback
+      const flashEl = document.getElementById('camFlashFx');
+      flashEl.classList.add('active');
+      setTimeout(() => flashEl.classList.remove('active'), 110);
+      playBeep(1050, 70);
+
+      renderCameraThumbStrip();
+      updateCapturedShotsUI();
+    }
+
+    function renderCameraThumbStrip() {
+      const strip = document.getElementById('camThumbStrip');
+      const counter = document.getElementById('camShotCounter');
+      const doneBtn = document.getElementById('camDoneBtn');
+      const shutterBtn = document.getElementById('camShutterBtn');
+
+      counter.innerText = `${capturedShots.length} / ${MAX_LIVE_SHOTS}`;
+      doneBtn.innerText = `✅ Done (${capturedShots.length})`;
+      if (aiCameraStream) {
+        shutterBtn.disabled = capturedShots.length >= MAX_LIVE_SHOTS;
+      }
+
+      if (!capturedShots.length) {
+        strip.innerHTML = `<div class="cam-thumb-empty">Shutter button dabakar lagatar multiple photos click karein</div>`;
+        return;
+      }
+
+      strip.innerHTML = '';
+      capturedShots.forEach((shot, idx) => {
+        const item = document.createElement('div');
+        item.className = 'cam-thumb-item';
+
+        const img = document.createElement('img');
+        img.src = shot.dataUrl;
+        img.alt = `Shot ${idx + 1}`;
+        item.appendChild(img);
+
+        const num = document.createElement('span');
+        num.className = 'cam-thumb-num';
+        num.innerText = `#${idx + 1}`;
+        item.appendChild(num);
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'cam-thumb-del';
+        del.innerText = '✕';
+        del.onclick = (e) => {
+          e.stopPropagation();
+          removeCapturedShot(idx);
+        };
+        item.appendChild(del);
+
+        strip.appendChild(item);
+      });
+
+      strip.scrollLeft = strip.scrollWidth;
+    }
+
+    function closeAiLiveCamera() {
+      if (aiCameraStream) {
+        aiCameraStream.getTracks().forEach(track => {
+          try { track.stop(); } catch (e) {}
+        });
+        aiCameraStream = null;
+      }
+      aiVideoTrack = null;
+      aiTorchEnabled = false;
+
+      const video = document.getElementById('liveCamVideo');
+      if (video) video.srcObject = null;
+
+      const modal = document.getElementById('aiCameraModal');
+      if (modal) modal.classList.add('hidden');
+
+      updateCapturedShotsUI();
+    }
+
+    function removeCapturedShot(index) {
+      capturedShots.splice(index, 1);
+      renderCameraThumbStrip();
+      updateCapturedShotsUI();
+    }
+
+    function clearCapturedShots() {
+      capturedShots = [];
+      renderCameraThumbStrip();
+      updateCapturedShotsUI();
+    }
+
+    function updateCapturedShotsUI() {
+      const box = document.getElementById('mediaQueueBox');
+      const txt = document.getElementById('mediaQueueText');
+      const previewWrap = document.getElementById('mediaPreviewWrap');
+      const openCamBtn = document.getElementById('openLiveCamBtn');
+
+      if (!capturedShots.length) {
+        box.classList.add('hidden');
+        previewWrap.classList.add('hidden');
+        previewWrap.innerHTML = '';
+        openCamBtn.innerHTML = '📸 Open Live Camera (Multi-Shot Batch)';
+        return;
+      }
+
+      txt.innerText = `Live Batch: ${capturedShots.length} / ${MAX_LIVE_SHOTS} photo(s) • 1600px HD`;
       box.classList.remove('hidden');
+      openCamBtn.innerHTML = capturedShots.length < MAX_LIVE_SHOTS
+        ? `📸 Add More Live Shots (${capturedShots.length}/${MAX_LIVE_SHOTS})`
+        : `✅ Max Batch Ready (${MAX_LIVE_SHOTS}/${MAX_LIVE_SHOTS})`;
 
       previewWrap.innerHTML = '';
-      selectedAiFiles.forEach((entry, idx) => {
+      capturedShots.forEach((shot, idx) => {
         const card = document.createElement('div');
         card.className = 'preview-card';
 
@@ -470,36 +744,24 @@
         header.className = 'preview-header';
 
         const label = document.createElement('span');
-        label.innerText = entry.isVideo
-          ? `🎥 Video ${idx + 1}: ${entry.file.name || 'Clip'}`
-          : `🖼️ Uploaded Photo ${idx + 1} (Tap to zoom)`;
+        label.innerText = `📸 Live Shot #${idx + 1} • ${shot.capturedAt} (${shot.width}×${shot.height})`;
 
         const rmBtn = document.createElement('button');
         rmBtn.type = 'button';
         rmBtn.className = 'preview-remove-btn';
         rmBtn.innerText = '✕ Remove';
-        rmBtn.onclick = () => removeSelectedMedia(idx);
+        rmBtn.onclick = () => removeCapturedShot(idx);
 
         header.appendChild(label);
         header.appendChild(rmBtn);
         card.appendChild(header);
 
-        if (entry.isVideo) {
-          const vid = document.createElement('video');
-          vid.className = 'preview-media';
-          vid.src = entry.url;
-          vid.controls = true;
-          vid.playsInline = true;
-          vid.muted = true;
-          card.appendChild(vid);
-        } else {
-          const img = document.createElement('img');
-          img.className = 'preview-media';
-          img.src = entry.url;
-          img.alt = `Uploaded Photo ${idx + 1}`;
-          img.onclick = () => openZoomModal(entry.url, `Uploaded Photo ${idx + 1}`);
-          card.appendChild(img);
-        }
+        const img = document.createElement('img');
+        img.className = 'preview-media';
+        img.src = shot.dataUrl;
+        img.alt = `Live Shot ${idx + 1}`;
+        img.onclick = () => openZoomModal(shot.dataUrl, `Live Shot #${idx + 1} (${shot.capturedAt})`);
+        card.appendChild(img);
 
         previewWrap.appendChild(card);
       });
@@ -507,82 +769,14 @@
       previewWrap.classList.remove('hidden');
     }
 
-    function compressImage(file) {
-      return new Promise((resolve, reject) => {
-        const objectUrl = URL.createObjectURL(file);
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const scale = Math.min(1, 1200 / img.width);
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          URL.revokeObjectURL(objectUrl);
-          resolve(canvas.toDataURL('image/jpeg', 0.8));
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(objectUrl);
-          reject(new Error(`Could not load image: ${file.name}`));
-        };
-        img.src = objectUrl;
-      });
-    }
-
-    function extractVideoFrames(videoFile, frameCount = 4) {
-      return new Promise((resolve, reject) => {
-        const objectUrl = URL.createObjectURL(videoFile);
-        const video = document.createElement('video');
-        video.preload = 'metadata';
-        video.muted = true;
-        video.playsInline = true;
-        const frames = [];
-
-        video.onerror = () => {
-          URL.revokeObjectURL(objectUrl);
-          reject(new Error(`Could not read video: ${videoFile.name}`));
-        };
-
-        video.onloadedmetadata = async () => {
-          try {
-            const duration = video.duration;
-            if (!duration || !isFinite(duration)) {
-              throw new Error("Invalid video duration.");
-            }
-            const canvas = document.createElement('canvas');
-            const scale = Math.min(1, 1200 / video.videoWidth);
-            canvas.width = Math.round(video.videoWidth * scale);
-            canvas.height = Math.round(video.videoHeight * scale);
-            const ctx = canvas.getContext('2d');
-
-            for (let i = 1; i <= frameCount; i++) {
-              const targetTime = (duration / (frameCount + 1)) * i;
-              await new Promise((resSeek, rejSeek) => {
-                video.onseeked = () => {
-                  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-                  frames.push(canvas.toDataURL('image/jpeg', 0.8));
-                  resSeek();
-                };
-                video.onerror = () => rejSeek(new Error("Video frame seek failed."));
-                video.currentTime = targetTime;
-              });
-            }
-            URL.revokeObjectURL(objectUrl);
-            resolve(frames);
-          } catch (err) {
-            URL.revokeObjectURL(objectUrl);
-            reject(err);
-          }
-        };
-
-        video.src = objectUrl;
-      });
-    }
-
+    // --- SUBMIT LIVE BATCH TO GEMINI AUDIT API ---
     async function submitAiAudit() {
-      if (!selectedAiFiles.length) {
-        alert('Pehle stock ki kam se kam 1 photo ya video select karein!');
+      if (!capturedShots.length) {
+        alert('Pehle Live Camera khol kar kam se kam 1 photo click karein!');
         return;
       }
+
+      closeAiLiveCamera();
 
       const btn = document.getElementById('aiSubmitBtn');
       const statusMsg = document.getElementById('aiStatusMsg');
@@ -590,28 +784,15 @@
 
       btn.disabled = true;
       resultDiv.innerHTML = "";
-      statusMsg.innerHTML = `<span style="color:#2563eb;">Preparing &amp; compressing media... ⏳</span>`;
+
+      const processedImages = capturedShots.map(s => s.dataUrl);
+      statusMsg.innerHTML = `<span style="color:#d97706;">Scanning ${processedImages.length} crisp live photo(s), marking #1/#2 boxes &amp; matching Tally... ⏳</span>`;
 
       try {
-        const processedImages = [];
-        for (const entry of selectedAiFiles) {
-          if (entry.isVideo) {
-            const frames = await extractVideoFrames(entry.file, 4);
-            processedImages.push(...frames);
-          } else {
-            processedImages.push(await compressImage(entry.file));
-          }
-        }
-
-        if (!processedImages.length) {
-          throw new Error("Koi valid photo ya video nahi mili.");
-        }
-
-        statusMsg.innerHTML = `<span style="color:#f59e0b;">Auto-detecting products, marking #1/#2 boxes &amp; matching Tally (${processedImages.length} frame)...</span>`;
-
         const payload = {
           action: "runGeminiStockAudit",
           autoDetect: true,
+          liveCameraOnly: true,
           staffName: currentUser || "Staff",
           rack: document.getElementById('aiRack').value.trim(),
           sealedCartonNotes: document.getElementById('aiNotes').value.trim(),
@@ -621,14 +802,14 @@
         const res = await callAPI(payload);
 
         if (res.success) {
-          statusMsg.innerHTML = `<span style="color:#10b981;">✅ Auto-Audit complete &amp; saved to Sheet!</span>`;
+          statusMsg.innerHTML = `<span style="color:#10b981;">✅ Live Auto-Audit complete &amp; saved to Sheet!</span>`;
           renderReport(res, processedImages);
-          clearSelectedMedia();
+          clearCapturedShots();
         } else {
-          statusMsg.innerHTML = `<span style="color:#ef4444;">❌ ${escapeHtml(res.message || "Audit failed.")}</span>`;
+          statusMsg.innerHTML = `<span style="color:#E60000;">❌ ${escapeHtml(res.message || "Audit failed.")}</span>`;
         }
       } catch (err) {
-        statusMsg.innerHTML = `<span style="color:#ef4444;">❌ Error: ${escapeHtml(err.message)}</span>`;
+        statusMsg.innerHTML = `<span style="color:#E60000;">❌ Error: ${escapeHtml(err.message)}</span>`;
       } finally {
         btn.disabled = false;
       }
@@ -739,15 +920,14 @@
         img.onload = () => {
           const baseW = img.width;
           const baseH = img.height;
-          const pad = Math.max(14, Math.round(baseW * 0.025));
-          const headerFont = Math.max(16, Math.round(baseW * 0.023));
-          const rowFont = Math.max(14, Math.round(baseW * 0.02));
+          const pad = Math.max(16, Math.round(baseW * 0.025));
+          const headerFont = Math.max(18, Math.round(baseW * 0.023));
+          const rowFont = Math.max(15, Math.round(baseW * 0.02));
           const lineH = Math.round(rowFont * 1.42);
-          const pillW = Math.max(38, Math.round(rowFont * 2.4));
+          const pillW = Math.max(40, Math.round(rowFont * 2.4));
           const pillH = Math.round(rowFont * 1.45);
           const textMaxW = Math.max(180, baseW - pad * 2 - pillW - 12);
 
-          // Pre-calculate built-in legend footer height so #1/#2 key is printed on the photo itself
           const tempCtx = canvas.getContext('2d');
           tempCtx.font = `bold ${rowFont}px Inter, Arial, sans-serif`;
 
@@ -774,12 +954,12 @@
           canvas.height = baseH + footerHeight;
           const ctx = canvas.getContext('2d');
 
-          // 1. Draw original photo
+          // 1. Original live photo
           ctx.drawImage(img, 0, 0, baseW, baseH);
 
-          // 2. Draw colour-coded bounding boxes + #1, #2 tags
-          const strokeWidth = Math.max(3, Math.round(baseW / 210));
-          const boxFontSize = Math.max(18, Math.round(baseW / 26));
+          // 2. Colour-coded bounding boxes + #1, #2 badges
+          const strokeWidth = Math.max(4, Math.round(baseW / 210));
+          const boxFontSize = Math.max(20, Math.round(baseW / 26));
 
           boxesForThisImage.forEach(entry => {
             const b = entry.box;
@@ -815,18 +995,17 @@
             ctx.fillText(label, badgeX + padX, badgeY + badgeH / 2 + 1);
           });
 
-          // 3. Draw built-in #1 / #2 Legend Strip at bottom of image
-          ctx.fillStyle = '#0f172a';
+          // 3. Embedded #1 / #2 Legend Strip at bottom
+          ctx.fillStyle = '#0B1F4B';
           ctx.fillRect(0, baseH, baseW, footerHeight);
 
-          ctx.fillStyle = '#94a3b8';
+          ctx.fillStyle = '#93c5fd';
           ctx.font = `bold ${headerFont}px Inter, Arial, sans-serif`;
           ctx.textBaseline = 'top';
-          ctx.fillText('YASH MARKETING — AI AUDIT KEY (#1, #2...)', pad, baseH + pad);
+          ctx.fillText('YASH MARKETING — LIVE AI AUDIT KEY (#1, #2...)', pad, baseH + pad);
 
           let curY = baseH + pad + headerFont + Math.round(pad * 0.7);
           legendRows.forEach(r => {
-            // Badge pill
             ctx.fillStyle = r.color;
             ctx.fillRect(pad, curY, pillW, pillH);
 
@@ -837,7 +1016,6 @@
             const bTxtW = ctx.measureText(bTxt).width;
             ctx.fillText(bTxt, pad + (pillW - bTxtW) / 2, curY + pillH / 2 + 1);
 
-            // Wrapped product + tally text
             ctx.fillStyle = '#f8fafc';
             ctx.font = `600 ${rowFont}px Inter, Arial, sans-serif`;
             ctx.textBaseline = 'top';
@@ -913,8 +1091,7 @@
         });
       });
 
-      // Build clean WhatsApp text caption alongside shared proof photo
-      lastShareSummary = `Yash Marketing AI Audit (${brandsLabel})\n` +
+      lastShareSummary = `Yash Marketing Live AI Audit (${brandsLabel})\n` +
         visualItems.map(v => v.type === 'matched'
           ? `#${v.badgeNo} ${v.title} — Tally: ${v.tallyQty}, AI: ${v.aiQty} (${v.status})`
           : `#${v.badgeNo} ${v.title} — AI: ${v.aiQty} (UNLISTED)`
@@ -983,13 +1160,14 @@
         html += `</ul></div>`;
       }
 
-      // 3. Step-by-Step Audit Explanation Cards
+      // 3. Collapsible Audit Explanation (Default Collapsed)
       if (visualItems.length > 0) {
-        html += `<div class="proof-section">
-          <div class="proof-title">📋 Audit Explanation (Result Kaise Aaya)</div>`;
+        html += `<details class="explain-accordion">
+          <summary>📋 Audit Explanation (${visualItems.length} items)</summary>
+          <div class="explain-body">`;
 
         if (res.auditOverview) {
-          html += `<div style="font-size:12px; background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; padding:8px 10px; border-radius:8px; margin-bottom:8px;">
+          html += `<div style="font-size:12px; background:#eff6ff; border:1px solid #bfdbfe; color:#0B1F4B; padding:8px 10px; border-radius:8px; margin-bottom:8px;">
             <b>Summary:</b> ${escapeHtml(res.auditOverview)}
           </div>`;
         }
@@ -1015,7 +1193,7 @@
             </div>`;
         });
 
-        html += `</div>`;
+        html += `</div></details>`;
       }
 
       document.getElementById('auditResult').innerHTML = html;
@@ -1029,13 +1207,22 @@
     async function finishAudit() {
       if (!confirm("End audit and fire mismatch report to Boss on WhatsApp?")) return;
       stopLiveScanner();
+      closeAiLiveCamera();
 
-      document.getElementById('actionMsg').innerHTML = `<span style="color:#3b82f6;">Processing Server Report...</span>`;
+      document.getElementById('actionMsg').innerHTML = `<span style="color:#1245A8;">Processing Server Report...</span>`;
       const res = await callAPI({ action: "generateReport", userName: currentUser });
 
       document.getElementById('actionMsg').innerHTML = `<span style="color:#10b981;">${escapeHtml(res.message)}</span>`;
       if (res.success) setTimeout(() => { location.reload(); }, 3500);
     }
+
+    // Cleanly release camera stream if tab goes to background or closes
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && aiCameraStream) {
+        closeAiLiveCamera();
+      }
+    });
+    window.addEventListener("beforeunload", closeAiLiveCamera);
 
     // --- HARDWARE SCANNER LISTENER ---
     document.addEventListener("DOMContentLoaded", () => {
