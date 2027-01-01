@@ -39,7 +39,12 @@
     .camera-btn { display: block; background: var(--primary); color: white; padding: 16px; text-align: center; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 12px; font-size: 16px; box-shadow: 0 4px 6px rgb(11 31 75 / 0.15); }
     .camera-btn:active { opacity: 0.9; }
 
-    /* Brand Lock Card (V4.0) */
+    /* Mode Switcher Tabs (3 Tabs) */
+    .mode-tabs { display: flex; gap: 6px; margin-bottom: 15px; }
+    .mode-tab { flex: 1; margin-top: 0; padding: 10px 4px; font-size: 12px; background: #e2e8f0; color: #334155; border-radius: 8px; line-height: 1.25; }
+    .mode-tab.active { background: var(--primary); color: #ffffff; }
+
+    /* Brand Lock Card */
     .brand-lock-box { background: #eff6ff; border: 1.5px solid var(--accent); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
     .brand-lock-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
     .brand-lock-title { font-size: 12px; font-weight: 800; color: var(--primary); }
@@ -47,10 +52,27 @@
     .brand-lock-box select { border: 2px solid var(--primary); font-weight: 700; color: var(--primary); margin: 4px 0 4px; }
     .brand-lock-hint { font-size: 11px; color: #1e3a8a; font-weight: 600; }
 
-    /* Mode Switcher Tabs */
-    .mode-tabs { display: flex; gap: 8px; margin-bottom: 15px; }
-    .mode-tab { flex: 1; margin-top: 0; padding: 10px 8px; font-size: 13px; background: #e2e8f0; color: #334155; border-radius: 8px; }
-    .mode-tab.active { background: var(--primary); color: #ffffff; }
+    /* Stock Inward Reference Photo Uploader */
+    .inward-sku-list { max-height: 210px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; margin-bottom: 10px; }
+    .inward-sku-row { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; font-size: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .inward-sku-row:last-child { border-bottom: none; }
+    .inward-sku-row:hover, .inward-sku-row.selected { background: #eff6ff; color: var(--primary); font-weight: 700; }
+    .ref-count-pill { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .ref-count-has { background: #dcfce7; color: #166534; }
+    .ref-count-zero { background: #f1f5f9; color: #64748b; }
+    .inward-selected-card { background: #f8fafc; border: 1.5px solid var(--accent); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .saved-ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .saved-ref-item { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px; font-size: 11px; display: flex; flex-direction: column; gap: 5px; }
+    .saved-ref-item img { width: 100%; height: 110px; object-fit: cover; border-radius: 6px; background: #0B1F4B; cursor: zoom-in; }
+    .saved-ref-actions { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .saved-ref-link { font-size: 11px; color: var(--accent); font-weight: 700; text-decoration: none; }
+    .saved-ref-del { width: auto; margin: 0; padding: 3px 7px; font-size: 10px; background: #fee2e2; color: #b91c1c; border-radius: 5px; }
+    .inward-btn-row { display: flex; gap: 8px; margin: 8px 0; }
+    .inward-pick-btn { flex: 1; text-align: center; padding: 11px 6px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; border: 1.5px dashed var(--accent); background: #eff6ff; color: var(--primary); }
+    .inward-queue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+    .inward-q-thumb { position: relative; border-radius: 7px; overflow: hidden; border: 1.5px solid #cbd5e1; background: #0B1F4B; aspect-ratio: 1 / 1; }
+    .inward-q-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .inward-q-del { position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; margin: 0; padding: 0; font-size: 11px; line-height: 20px; background: var(--crimson); color: #fff; border-radius: 50%; }
 
     /* Live Camera Trigger & Pre-Scan Preview */
     .live-cam-trigger { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 15px 12px; margin: 10px 0; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; border: 2px dashed var(--accent); background: #eff6ff; color: var(--primary); box-sizing: border-box; }
@@ -68,7 +90,7 @@
     .cam-counter-badge { background: var(--crimson); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
     .cam-top-actions { display: flex; gap: 6px; align-items: center; }
     .cam-mini-btn { width: auto; margin: 0; padding: 7px 11px; font-size: 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
-    .cam-mini-btn.torch-on { background: #f59e0b; color: #0B1F4B; border-color: #f59e0b; }
+    .cam-mini-btn.torch-on { background: #1245A8; color: #ffffff; border-color: #93c5fd; }
 
     .cam-stage { position: relative; flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #000; }
     #liveCamVideo { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -104,10 +126,11 @@
     table.audit-table th, table.audit-table td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; vertical-align: top; }
     table.audit-table th { background: var(--primary); color: #fff; }
 
-    /* Fix & Teach Controls */
+    /* Fix & Teach & Verification Badges */
     .teach-inline-btn { width: auto; margin: 5px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700; border-radius: 6px; background: #0B1F4B; color: #ffffff; display: inline-block; }
     .teach-inline-btn:active { opacity: 0.85; }
     .mem-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #ede9fe; color: #5b21b6; margin-left: 4px; vertical-align: middle; }
+    .vis-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #dbeafe; color: #1e40af; margin-left: 4px; vertical-align: middle; }
     .taught-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #dcfce7; color: #166534; margin-left: 4px; vertical-align: middle; }
 
     /* Fix & Teach Modal */
@@ -143,7 +166,7 @@
     .explain-row b { color: var(--primary); }
     .conf-tag { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
     .conf-HIGH { background: #dcfce7; color: #166534; }
-    .conf-MEDIUM { background: #fef3c7; color: #92400e; }
+    .conf-MEDIUM { background: #e0e7ff; color: #1e3a8a; }
     .conf-LOW { background: #fee2e2; color: #991b1b; }
 
     /* Collapsible Audit Explanation (Default Collapsed) */
@@ -177,15 +200,16 @@
   <div id="auditSection" class="container hidden">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
       <span id="userBadge" style="font-weight: bold;"></span>
-      <span style="font-size: 12px; background: #e2e8f0; padding: 4px 8px; border-radius: 20px;">V4.0 1-Pass OS</span>
+      <span style="font-size: 12px; background: #e2e8f0; padding: 4px 8px; border-radius: 20px;">V4.1 Visual Match OS</span>
     </div>
 
     <div id="targetBox" class="target-box">Fetching target...</div>
 
-    <!-- MODE TABS -->
+    <!-- MODE TABS (3 TABS) -->
     <div class="mode-tabs">
-      <button id="tabBarcode" class="mode-tab active" onclick="switchMode('barcode')">📊 Barcode / Gun</button>
-      <button id="tabAI" class="mode-tab" onclick="switchMode('ai')">📸 AI Live Audit</button>
+      <button id="tabBarcode" class="mode-tab active" onclick="switchMode('barcode')">📊 Barcode<br>Gun</button>
+      <button id="tabAI" class="mode-tab" onclick="switchMode('ai')">📸 AI Live<br>Audit</button>
+      <button id="tabInward" class="mode-tab" onclick="switchMode('inward')">📦 Inward<br>Photos</button>
     </div>
 
     <!-- TAB 1: EXISTING BARCODE + HARDWARE SCANNER -->
@@ -208,12 +232,11 @@
       </div>
     </div>
 
-    <!-- TAB 2: GEMINI AI BRAND-LOCKED 1-PASS LIVE CAMERA AUDIT -->
+    <!-- TAB 2: GEMINI AI BRAND-LOCKED + AUTO VISUAL REF MATCHER -->
     <div id="aiModeSection" class="hidden">
-      <div class="auto-pill">🎯 V4.0 Brand-Locked 1-Pass — Poori Brand SKU list ek saath bhej kar deterministic matching</div>
+      <div class="auto-pill">🎯 V4.1 Auto Visual Match — Saved Ref Photos se AI khud Zoom-Crop side-by-side compare karega</div>
       <div class="lock-pill">🔒 Anti-Fraud Mode: Sirf In-App Live Camera allowed hai (Gallery upload disabled)</div>
 
-      <!-- MANDATORY BRAND LOCK SELECTOR -->
       <div class="brand-lock-box">
         <div class="brand-lock-head">
           <span class="brand-lock-title">1. Audit Brand Lock Karein (Required)</span>
@@ -222,7 +245,7 @@
         <select id="aiBrandSelect" onchange="onBrandSelectChange()">
           <option value="">-- Brand Loading... --</option>
         </select>
-        <div id="brandLockHint" class="brand-lock-hint">Selected brand ke saare SKUs seedha photo ke saath match honge (0.0 temp).</div>
+        <div id="brandLockHint" class="brand-lock-hint">Selected brand ke saare SKUs + saved ref photos auto-match honge.</div>
       </div>
 
       <label class="field-label">2. Rack / Table Location (Optional)</label>
@@ -231,7 +254,6 @@
       <label class="field-label">3. Sealed Carton Notes (Optional)</label>
       <textarea id="aiNotes" rows="2" placeholder="e.g., Airdopes 141 Black: 1 sealed carton = 20 pcs"></textarea>
 
-      <!-- LIVE CAMERA ONLY TRIGGER (NO FILE INPUT / NO GALLERY ACCESS) -->
       <button type="button" id="openLiveCamBtn" class="live-cam-trigger" onclick="openAiLiveCamera()">
         📸 Open Live Camera (Multi-Shot Batch)
       </button>
@@ -241,13 +263,63 @@
         <button type="button" class="btn-outline" style="width:auto; padding:4px 10px; margin:0; font-size:12px;" onclick="clearCapturedShots()">Clear All</button>
       </div>
 
-      <!-- LARGE PRE-SCAN LIVE PHOTO PREVIEW -->
       <div id="mediaPreviewWrap" class="preview-list hidden"></div>
 
-      <button id="aiSubmitBtn" class="btn-accent" onclick="submitAiAudit()">🤖 1-Pass Scan &amp; Match with Tally</button>
+      <button id="aiSubmitBtn" class="btn-accent" onclick="submitAiAudit()">🤖 1-Pass Scan &amp; Auto Visual Match</button>
       <div id="aiStatusMsg" class="status-msg">Brand select karein aur Live Camera se 1–15 clear upright table photos click karein.</div>
 
       <div id="auditResult"></div>
+    </div>
+
+    <!-- TAB 3: STOCK INWARD — MULTI-PHOTO PRODUCT REFERENCE LIBRARY -->
+    <div id="inwardModeSection" class="hidden">
+      <div class="auto-pill">📦 Stock Inward Reference Library — Product ke multiple photos Drive &amp; Sheet mein direct save honge</div>
+
+      <label class="field-label">1. Brand Filter (Optional)</label>
+      <select id="inwardBrandFilter" onchange="filterInwardCatalog()">
+        <option value="">All Brands</option>
+      </select>
+
+      <label class="field-label">2. Product SKU Search Karein (ItemMaster)</label>
+      <input type="text" id="inwardSkuSearch" placeholder="e.g., stuffcool klick, pb1, tug 60w, novus..." oninput="filterInwardCatalog()">
+
+      <div id="inwardSkuList" class="inward-sku-list">
+        <div style="padding:12px; font-size:12px; color:#64748b; text-align:center;">Catalog load ho raha hai...</div>
+      </div>
+
+      <!-- SELECTED PRODUCT UPLOAD WORKSPACE -->
+      <div id="inwardSelectedCard" class="inward-selected-card hidden">
+        <div style="font-size:13px; font-weight:800; color:var(--primary);" id="inwardSelectedTitle"></div>
+        <div style="font-size:11px; color:#475569; margin-top:3px;" id="inwardSelectedMeta"></div>
+
+        <!-- Existing Saved Photos for This SKU -->
+        <div style="margin-top:10px; font-size:12px; font-weight:700; color:var(--primary);">Saved Photos in Drive &amp; Sheet:</div>
+        <div id="inwardSavedPhotosWrap" style="margin-top:6px; font-size:12px; color:#64748b;">Checking saved photos...</div>
+
+        <hr style="margin:12px 0; border:0; border-top:1px solid #cbd5e1;">
+
+        <label class="field-label" style="margin-top:0;">3. Photo Angle / Type</label>
+        <select id="inwardPhotoTag">
+          <option value="Front Box">📦 Front Box (Best for Table Audit)</option>
+          <option value="Back / MRP Sticker">🏷️ Back / MRP Sticker</option>
+          <option value="Side / Colour View">🎨 Side / Colour View</option>
+          <option value="Extra Angle">📐 Extra Angle</option>
+        </select>
+
+        <!-- Multiple Photo Inputs (Camera + Phone Gallery allowed for Stock Inward) -->
+        <input type="file" id="inwardCamInput" accept="image/*" capture="environment" class="hidden" onchange="handleInwardFiles(this)">
+        <input type="file" id="inwardGalleryInput" accept="image/*" multiple class="hidden" onchange="handleInwardFiles(this)">
+
+        <div class="inward-btn-row">
+          <div class="inward-pick-btn" onclick="document.getElementById('inwardCamInput').click()">📸 Click Table Photo</div>
+          <div class="inward-pick-btn" onclick="document.getElementById('inwardGalleryInput').click()">📁 Select Multiple Photos</div>
+        </div>
+
+        <div id="inwardQueueGrid" class="inward-queue-grid hidden"></div>
+
+        <button type="button" id="inwardUploadBtn" class="btn-accent" onclick="uploadInwardPhotos()">☁️ Save Photos to Drive &amp; Sheet</button>
+        <div id="inwardStatusMsg" class="status-msg" style="font-size:13px;"></div>
+      </div>
     </div>
 
     <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e2e8f0;">
@@ -307,7 +379,7 @@
       <label class="field-label">2. Sahi Physical Quantity (Table par kitne pcs hain)</label>
       <input type="number" id="teachQtyInput" min="0" step="1">
 
-      <label class="field-label">3. Visual Clue for Future Scans (Optional — Best for Accuracy)</label>
+      <label class="field-label">3. Visual Clue for Future Scans (Optional)</label>
       <input type="text" id="teachClueInput" placeholder="e.g., Box par black body = PB1BLK, grey body = PB1GRY">
 
       <div id="teachStatusMsg" class="status-msg" style="margin-top:6px; font-size:13px;"></div>
@@ -326,38 +398,35 @@
 
   <script>
     // ==========================================
-    // 🔗 API CONNECTION (V4.0 BRAND-LOCKED 1-PASS BACKEND)
+    // 🔗 API CONNECTION (V4.1 BACKEND)
     // ==========================================
     const API_URL = "https://script.google.com/macros/s/AKfycbyZkCK8Sn10Yqw1WkdDnpXUEmKwUVdpNziPrZQAWx0t5xqnzzO9quNWFdp9MfyOEdAb6A/exec";
 
     const MAX_LIVE_SHOTS = 15;
     const CAPTURE_MAX_DIMENSION = 1600;
     const CAPTURE_JPEG_QUALITY = 0.85;
+    const REF_PHOTO_MAX_DIMENSION = 1000;
+    const REF_PHOTO_JPEG_QUALITY = 0.82;
+    const CROP_MAX_DIMENSION = 800;
 
     const FALLBACK_BRANDS = [
-      { name: 'Stuffcool', count: 0 },
-      { name: 'boAt', count: 0 },
-      { name: 'Portronics', count: 0 },
-      { name: 'JBL', count: 0 },
-      { name: 'GoBoult', count: 0 },
-      { name: 'Velocity', count: 0 },
-      { name: 'Hikvision', count: 0 },
-      { name: 'Saregama', count: 0 },
-      { name: 'Motorola', count: 0 },
-      { name: 'Kelock', count: 0 },
-      { name: 'Lava', count: 0 },
-      { name: 'Knoppie', count: 0 }
+      { name: 'Stuffcool', count: 0, refSkuCount: 0 },
+      { name: 'boAt', count: 0, refSkuCount: 0 },
+      { name: 'Portronics', count: 0, refSkuCount: 0 },
+      { name: 'JBL', count: 0, refSkuCount: 0 },
+      { name: 'GoBoult', count: 0, refSkuCount: 0 },
+      { name: 'Velocity', count: 0, refSkuCount: 0 },
+      { name: 'Hikvision', count: 0, refSkuCount: 0 },
+      { name: 'Saregama', count: 0, refSkuCount: 0 },
+      { name: 'Motorola', count: 0, refSkuCount: 0 },
+      { name: 'Kelock', count: 0, refSkuCount: 0 },
+      { name: 'Lava', count: 0, refSkuCount: 0 },
+      { name: 'Knoppie', count: 0, refSkuCount: 0 }
     ];
 
     const BADGE_COLORS = [
-      '#1245A8', // Royal Blue
-      '#059669', // Green
-      '#E60000', // Yash Crimson Red
-      '#d97706', // Amber
-      '#7c3aed', // Purple
-      '#0891b2', // Cyan
-      '#db2777', // Pink
-      '#0B1F4B'  // Deep Navy
+      '#1245A8', '#059669', '#E60000', '#1e40af',
+      '#7c3aed', '#0891b2', '#db2777', '#0B1F4B'
     ];
 
     let currentUser = "";
@@ -371,7 +440,7 @@
     let loadedBrands = [];
     let brandsLoadedFromServer = false;
 
-    // Live Multi-Shot & Report State
+    // Live Multi-Shot & Audit State
     let capturedShots = [];
     let aiCameraStream = null;
     let aiVideoTrack = null;
@@ -380,10 +449,14 @@
     let lastAuditRes = null;
     let lastProcessedImages = [];
 
-    // Self-Learning Teach State
+    // Self-Learning Teach & Catalog State
     let catalogCache = null;
     let activeTeachCtx = null;
     let selectedTeachSku = null;
+
+    // Stock Inward Ref Photo State
+    let inwardSelectedSku = null;
+    let inwardPendingPhotos = []; // [{ dataUrl, name }]
 
     // --- UTILITIES ---
     function escapeHtml(str) {
@@ -426,17 +499,26 @@
 
     function switchMode(mode) {
       const isBarcode = mode === 'barcode';
-      document.getElementById('barcodeModeSection').classList.toggle('hidden', !isBarcode);
-      document.getElementById('aiModeSection').classList.toggle('hidden', isBarcode);
-      document.getElementById('tabBarcode').classList.toggle('active', isBarcode);
-      document.getElementById('tabAI').classList.toggle('active', !isBarcode);
+      const isAI = mode === 'ai';
+      const isInward = mode === 'inward';
 
-      if (!isBarcode) {
-        stopLiveScanner();
-        if (!brandsLoadedFromServer) loadBrandList(false);
-      } else {
-        closeAiLiveCamera();
+      document.getElementById('barcodeModeSection').classList.toggle('hidden', !isBarcode);
+      document.getElementById('aiModeSection').classList.toggle('hidden', !isAI);
+      document.getElementById('inwardModeSection').classList.toggle('hidden', !isInward);
+
+      document.getElementById('tabBarcode').classList.toggle('active', isBarcode);
+      document.getElementById('tabAI').classList.toggle('active', isAI);
+      document.getElementById('tabInward').classList.toggle('active', isInward);
+
+      if (!isBarcode) stopLiveScanner();
+      if (!isAI) closeAiLiveCamera();
+
+      if (isBarcode) {
         lockScannerFocus();
+      } else if (isAI) {
+        if (!brandsLoadedFromServer) loadBrandList(false);
+      } else if (isInward) {
+        initInwardTab();
       }
     }
 
@@ -457,10 +539,10 @@
       }
     }
 
-    // --- BRAND LOCK LOADER (V4.0) ---
+    // --- BRAND LOCK LOADER ---
     async function loadBrandList(forceRefresh) {
       const select = document.getElementById('aiBrandSelect');
-      const hint = document.getElementById('brandLockHint');
+      const inwardBrandSel = document.getElementById('inwardBrandFilter');
       if (!select) return;
 
       const prevSelection = select.value;
@@ -482,15 +564,26 @@
 
       loadedBrands = list;
       select.innerHTML = `<option value="">-- Select Audit Brand (Required) --</option>`;
+      if (inwardBrandSel) {
+        const prevInwardBrand = inwardBrandSel.value;
+        inwardBrandSel.innerHTML = `<option value="">All Brands</option>`;
+        list.forEach(b => {
+          const opt = document.createElement('option');
+          opt.value = b.name;
+          opt.textContent = b.count > 0 ? `${b.name} (${b.refSkuCount || 0}/${b.count} Ref Photos)` : b.name;
+          inwardBrandSel.appendChild(opt);
+        });
+        if (prevInwardBrand) inwardBrandSel.value = prevInwardBrand;
+      }
 
       list.forEach(b => {
         const opt = document.createElement('option');
         opt.value = b.name;
-        opt.textContent = b.count > 0 ? `${b.name} (${b.count} SKUs)` : b.name;
+        const refTag = (b.refSkuCount || 0) > 0 ? ` • 📸 ${b.refSkuCount} Ref` : '';
+        opt.textContent = b.count > 0 ? `${b.name} (${b.count} SKUs${refTag})` : b.name;
         select.appendChild(opt);
       });
 
-      // Preserve user choice, else auto-select today's scheduled brand if matched
       if (prevSelection && list.some(b => b.name === prevSelection)) {
         select.value = prevSelection;
       } else if (scheduledBrand && !/^all/i.test(scheduledBrand)) {
@@ -503,11 +596,6 @@
       }
 
       onBrandSelectChange();
-      if (hint && res.success && res.totalSkus) {
-        if (!select.value) {
-          hint.innerText = `${res.sourceSheet || 'ItemMaster'} ready (${res.totalSkus} SKUs) — audit shuru karne ke liye Brand select karein.`;
-        }
-      }
     }
 
     function onBrandSelectChange() {
@@ -518,15 +606,18 @@
 
       const brand = select.value;
       if (!brand) {
-        hint.innerText = 'Selected brand ke saare SKUs seedha photo ke saath match honge (0.0 temp).';
-        if (submitBtn) submitBtn.innerText = '🤖 1-Pass Scan & Match with Tally';
+        hint.innerText = 'Selected brand ke saare SKUs + saved ref photos auto-match honge.';
+        if (submitBtn) submitBtn.innerText = '🤖 1-Pass Scan & Auto Visual Match';
         return;
       }
 
       const meta = loadedBrands.find(b => b.name === brand);
       const countTxt = meta && meta.count > 0 ? `${meta.count} SKUs` : 'Full brand catalog';
-      hint.innerHTML = `🔒 Locked to <b>${escapeHtml(brand)}</b> (${countTxt}) — Zero-drift 1-Pass matching active.`;
-      if (submitBtn) submitBtn.innerText = `🤖 Scan ${brand} & Match with Tally`;
+      const refTxt = meta && meta.refSkuCount > 0
+        ? ` • 📸 <b>${meta.refSkuCount} SKUs</b> mein Ref Photos active hain`
+        : ' • (Tip: Inward tab mein Ref Photos add karne se visual matching auto-on ho jayegi)';
+      hint.innerHTML = `🔒 Locked to <b>${escapeHtml(brand)}</b> (${countTxt})${refTxt}`;
+      if (submitBtn) submitBtn.innerText = `🤖 Scan ${brand} & Auto Match`;
     }
 
     // --- LOGIN & SCHEDULE ---
@@ -641,7 +732,7 @@
         localScans[decodedText] = { qty: 1, name: "Syncing..." };
       }
       updateUIList();
-      document.getElementById('actionMsg').innerHTML = `<span style='color:#f59e0b;'>Background Syncing ${escapeHtml(decodedText)}... 🚀</span>`;
+      document.getElementById('actionMsg').innerHTML = `<span style='color:#1245A8;'>Background Syncing ${escapeHtml(decodedText)}... 🚀</span>`;
 
       callAPI({ action: "submitLiveScan", barcode: decodedText, userName: currentUser })
         .then(res => {
@@ -676,7 +767,286 @@
     }
 
     // ==========================================
-    // 📸 IN-APP LIVE CAMERA MULTI-SHOT ENGINE (NO GALLERY)
+    // 📦 TAB 3: STOCK INWARD — MULTIPLE REF PHOTO UPLOADER
+    // ==========================================
+
+    async function ensureCatalogLoaded(forceReload) {
+      if (catalogCache && !forceReload) return catalogCache;
+      const res = await callAPI({ action: "getCatalogList" });
+      if (res.success && Array.isArray(res.items)) {
+        catalogCache = res.items;
+        return catalogCache;
+      }
+      throw new Error(res.message || 'Catalog load failed.');
+    }
+
+    async function initInwardTab() {
+      if (!brandsLoadedFromServer) loadBrandList(false);
+      const listDiv = document.getElementById('inwardSkuList');
+      if (!catalogCache) {
+        listDiv.innerHTML = `<div style="padding:12px; font-size:12px; color:#64748b; text-align:center;">ItemMaster load ho raha hai... ⏳</div>`;
+      }
+      try {
+        await ensureCatalogLoaded(false);
+        filterInwardCatalog();
+      } catch (err) {
+        listDiv.innerHTML = `<div style="padding:12px; font-size:12px; color:#E60000; text-align:center;">❌ ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function filterInwardCatalog() {
+      const listDiv = document.getElementById('inwardSkuList');
+      if (!catalogCache) return;
+
+      const brandFilter = normKey(document.getElementById('inwardBrandFilter').value);
+      const q = document.getElementById('inwardSkuSearch').value.trim().toLowerCase();
+      const terms = q.split(/\s+/).filter(Boolean);
+
+      const filtered = catalogCache.filter(sku => {
+        if (brandFilter) {
+          const hayNorm = normKey(`${sku.brand} ${sku.itemName}`);
+          if (!hayNorm.includes(brandFilter)) return false;
+        }
+        if (!terms.length) return true;
+        const hay = `${sku.brand} ${sku.itemName} ${sku.colour}`.toLowerCase();
+        return terms.every(t => hay.includes(t));
+      }).slice(0, 60);
+
+      if (!filtered.length) {
+        listDiv.innerHTML = `<div style="padding:12px; font-size:12px; color:#64748b; text-align:center;">Koi matching SKU nahi mila.</div>`;
+        return;
+      }
+
+      listDiv.innerHTML = '';
+      filtered.forEach(sku => {
+        const row = document.createElement('div');
+        const isSel = inwardSelectedSku && inwardSelectedSku.itemName === sku.itemName;
+        row.className = 'inward-sku-row' + (isSel ? ' selected' : '');
+
+        const left = document.createElement('span');
+        left.innerText = sku.itemName + (sku.colour ? ` (${sku.colour})` : '');
+
+        const badge = document.createElement('span');
+        const cnt = Number(sku.refPhotoCount) || 0;
+        badge.className = 'ref-count-pill ' + (cnt > 0 ? 'ref-count-has' : 'ref-count-zero');
+        badge.innerText = cnt > 0 ? `📸 ${cnt}` : '0 Photos';
+
+        row.appendChild(left);
+        row.appendChild(badge);
+        row.onclick = () => selectInwardSku(sku);
+        listDiv.appendChild(row);
+      });
+    }
+
+    async function selectInwardSku(sku) {
+      inwardSelectedSku = sku;
+      inwardPendingPhotos = [];
+      renderInwardPendingQueue();
+      filterInwardCatalog();
+
+      document.getElementById('inwardSelectedCard').classList.remove('hidden');
+      document.getElementById('inwardSelectedTitle').innerText = sku.itemName;
+      document.getElementById('inwardSelectedMeta').innerText = `Brand: ${sku.brand || '-'} • Tally Stock: ${sku.tallyQty}`;
+      document.getElementById('inwardStatusMsg').innerHTML = '';
+      document.getElementById('inwardSavedPhotosWrap').innerHTML = 'Loading saved Drive photos... ⏳';
+
+      const res = await callAPI({ action: "getSkuRefPhotos", itemName: sku.itemName });
+      if (res.success) {
+        renderSavedRefPhotos(res.photos || []);
+      } else {
+        document.getElementById('inwardSavedPhotosWrap').innerHTML = `<span style="color:#E60000;">Could not fetch photos.</span>`;
+      }
+    }
+
+    function renderSavedRefPhotos(photos) {
+      const wrap = document.getElementById('inwardSavedPhotosWrap');
+      if (!photos || !photos.length) {
+        wrap.innerHTML = `<div style="font-size:12px; color:#64748b; background:#ffffff; border:1px dashed #cbd5e1; border-radius:8px; padding:10px; text-align:center;">Abhi tak is SKU ki koi reference photo upload nahi hui hai. Neeche se click/select karein.</div>`;
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'saved-ref-grid';
+
+      photos.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'saved-ref-item';
+
+        const img = document.createElement('img');
+        img.src = p.thumbUrl || p.driveUrl;
+        img.alt = p.photoTag || 'Ref Photo';
+        img.onclick = () => openZoomModal(p.thumbUrl ? p.thumbUrl.replace('sz=w300', 'sz=w1200') : p.driveUrl, `${p.photoTag} — ${inwardSelectedSku?.itemName || ''}`);
+        card.appendChild(img);
+
+        const tagLine = document.createElement('div');
+        tagLine.style.fontWeight = '700';
+        tagLine.style.color = '#0B1F4B';
+        tagLine.innerText = `${p.photoTag || 'Photo'}${p.timestamp ? ' • ' + p.timestamp : ''}`;
+        card.appendChild(tagLine);
+
+        const actions = document.createElement('div');
+        actions.className = 'saved-ref-actions';
+
+        const link = document.createElement('a');
+        link.className = 'saved-ref-link';
+        link.href = p.driveUrl;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.innerText = '🔗 Drive';
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'saved-ref-del';
+        delBtn.innerText = '🗑️ Delete';
+        delBtn.onclick = () => deleteSavedRefPhoto(p.fileId);
+
+        actions.appendChild(link);
+        actions.appendChild(delBtn);
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+
+      wrap.innerHTML = '';
+      wrap.appendChild(grid);
+    }
+
+    function compressFileToDataUrl(file, maxDim, quality) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = Math.max(img.width, img.height);
+          const scale = Math.min(1, maxDim / maxSide);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error('Image load failed'));
+        };
+        img.src = url;
+      });
+    }
+
+    async function handleInwardFiles(input) {
+      const files = Array.from(input.files || []);
+      input.value = '';
+      if (!files.length) return;
+
+      const statusMsg = document.getElementById('inwardStatusMsg');
+      statusMsg.innerHTML = `<span style="color:#1245A8;">Compressing ${files.length} photo(s)... ⏳</span>`;
+
+      for (const f of files) {
+        if (!f.type.startsWith('image/')) continue;
+        try {
+          const dataUrl = await compressFileToDataUrl(f, REF_PHOTO_MAX_DIMENSION, REF_PHOTO_JPEG_QUALITY);
+          inwardPendingPhotos.push({ dataUrl: dataUrl, name: f.name || 'photo.jpg' });
+        } catch (e) {}
+      }
+
+      statusMsg.innerHTML = `<span style="color:#059669;">${inwardPendingPhotos.length} photo(s) ready to upload.</span>`;
+      renderInwardPendingQueue();
+    }
+
+    function renderInwardPendingQueue() {
+      const grid = document.getElementById('inwardQueueGrid');
+      if (!inwardPendingPhotos.length) {
+        grid.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+      grid.innerHTML = '';
+      inwardPendingPhotos.forEach((p, idx) => {
+        const tile = document.createElement('div');
+        tile.className = 'inward-q-thumb';
+
+        const img = document.createElement('img');
+        img.src = p.dataUrl;
+        img.onclick = () => openZoomModal(p.dataUrl, `Pending Photo #${idx + 1}`);
+        tile.appendChild(img);
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'inward-q-del';
+        del.innerText = '✕';
+        del.onclick = () => {
+          inwardPendingPhotos.splice(idx, 1);
+          renderInwardPendingQueue();
+        };
+        tile.appendChild(del);
+        grid.appendChild(tile);
+      });
+      grid.classList.remove('hidden');
+    }
+
+    async function uploadInwardPhotos() {
+      if (!inwardSelectedSku) {
+        alert('Pehle upar list se koi Product SKU select karein!');
+        return;
+      }
+      if (!inwardPendingPhotos.length) {
+        alert('Pehle kam se kam 1 photo click ya select karein!');
+        return;
+      }
+
+      const btn = document.getElementById('inwardUploadBtn');
+      const statusMsg = document.getElementById('inwardStatusMsg');
+      btn.disabled = true;
+      statusMsg.innerHTML = `<span style="color:#1245A8;">Uploading ${inwardPendingPhotos.length} photo(s) to Google Drive &amp; Sheet... ⏳</span>`;
+
+      const res = await callAPI({
+        action: "uploadSkuRefPhotos",
+        itemName: inwardSelectedSku.itemName,
+        brand: inwardSelectedSku.brand || '',
+        photoTag: document.getElementById('inwardPhotoTag').value,
+        staffName: currentUser || 'Staff',
+        images: inwardPendingPhotos.map(p => p.dataUrl)
+      });
+
+      btn.disabled = false;
+
+      if (res.success) {
+        inwardPendingPhotos = [];
+        renderInwardPendingQueue();
+        renderSavedRefPhotos(res.photos || []);
+        inwardSelectedSku.refPhotoCount = res.totalPhotosForSku || (res.photos || []).length;
+        filterInwardCatalog();
+        loadBrandList(false);
+        playBeep(1100, 90);
+        statusMsg.innerHTML = `<span style="color:#10b981;">${escapeHtml(res.message)}</span>`;
+      } else {
+        statusMsg.innerHTML = `<span style="color:#E60000;">❌ ${escapeHtml(res.message || 'Upload failed.')}</span>`;
+      }
+    }
+
+    async function deleteSavedRefPhoto(fileId) {
+      if (!inwardSelectedSku || !confirm('Is reference photo ko Drive aur Sheet se delete karein?')) return;
+      const statusMsg = document.getElementById('inwardStatusMsg');
+      statusMsg.innerHTML = `<span style="color:#1245A8;">Deleting photo... ⏳</span>`;
+
+      const res = await callAPI({
+        action: "deleteSkuRefPhoto",
+        fileId: fileId,
+        itemName: inwardSelectedSku.itemName
+      });
+
+      if (res.success) {
+        renderSavedRefPhotos(res.photos || []);
+        inwardSelectedSku.refPhotoCount = res.totalPhotosForSku || 0;
+        filterInwardCatalog();
+        loadBrandList(false);
+        statusMsg.innerHTML = `<span style="color:#10b981;">✅ Photo removed.</span>`;
+      } else {
+        statusMsg.innerHTML = `<span style="color:#E60000;">❌ ${escapeHtml(res.message || 'Delete failed.')}</span>`;
+      }
+    }
+
+    // ==========================================
+    // 📸 IN-APP LIVE CAMERA MULTI-SHOT ENGINE (NO GALLERY ON AUDIT TAB)
     // ==========================================
 
     async function openAiLiveCamera() {
@@ -688,7 +1058,7 @@
       }
 
       if (capturedShots.length >= MAX_LIVE_SHOTS) {
-        alert(`Ek batch mein maximum ${MAX_LIVE_SHOTS} live photos allowed hain. Pehle is batch ko scan karein ya koi shot remove karein.`);
+        alert(`Ek batch mein maximum ${MAX_LIVE_SHOTS} live photos allowed hain.`);
         return;
       }
 
@@ -713,23 +1083,17 @@
       renderCameraThumbStrip();
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        errBox.innerHTML = `<b>❌ Live Camera Unavailable</b><br><br>Is browser/frame mein live camera access blocked hai.<br>Upar <b>"Direct Tab me kholein"</b> par tap karein aur Chrome mein HTTPS par open karein.`;
+        errBox.innerHTML = `<b>❌ Live Camera Unavailable</b><br><br>Upar <b>"Direct Tab me kholein"</b> par tap karein aur Chrome mein HTTPS par open karein.`;
         errBox.classList.remove('hidden');
         return;
       }
 
       try {
-        const constraints = {
-          audio: false,
-          video: {
-            facingMode: { ideal: "environment" },
-            width: { ideal: 1920 },
-            height: { ideal: 1080 }
-          }
-        };
-
         try {
-          aiCameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+          aiCameraStream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+          });
         } catch (primaryErr) {
           aiCameraStream = await navigator.mediaDevices.getUserMedia({
             audio: false,
@@ -746,15 +1110,13 @@
         if (aiVideoTrack && typeof aiVideoTrack.getCapabilities === 'function') {
           try {
             const caps = aiVideoTrack.getCapabilities();
-            if (caps && caps.torch) {
-              torchBtn.classList.remove('hidden');
-            }
+            if (caps && caps.torch) torchBtn.classList.remove('hidden');
           } catch (e) {}
         }
 
         shutterBtn.disabled = false;
       } catch (err) {
-        errBox.innerHTML = `<b>❌ Camera Permission Denied</b><br><br>${escapeHtml(err.message || 'Camera access nahi mila')}<br><br>Browser settings mein Camera allow karein (ya Direct Tab mein kholein).`;
+        errBox.innerHTML = `<b>❌ Camera Permission Denied</b><br><br>${escapeHtml(err.message || 'Camera access nahi mila')}`;
         errBox.classList.remove('hidden');
       }
     }
@@ -792,19 +1154,13 @@
       const canvas = document.createElement('canvas');
       canvas.width = outW;
       canvas.height = outH;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0, outW, outH);
+      canvas.getContext('2d').drawImage(video, 0, 0, outW, outH);
 
       const quality = capturedShots.length >= 10 ? 0.80 : CAPTURE_JPEG_QUALITY;
       const dataUrl = canvas.toDataURL('image/jpeg', quality);
       const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
-      capturedShots.push({
-        dataUrl: dataUrl,
-        capturedAt: timeStr,
-        width: outW,
-        height: outH
-      });
+      capturedShots.push({ dataUrl: dataUrl, capturedAt: timeStr, width: outW, height: outH });
 
       const flashEl = document.getElementById('camFlashFx');
       flashEl.classList.add('active');
@@ -823,9 +1179,7 @@
 
       counter.innerText = `${capturedShots.length} / ${MAX_LIVE_SHOTS}`;
       doneBtn.innerText = `✅ Done (${capturedShots.length})`;
-      if (aiCameraStream) {
-        shutterBtn.disabled = capturedShots.length >= MAX_LIVE_SHOTS;
-      }
+      if (aiCameraStream) shutterBtn.disabled = capturedShots.length >= MAX_LIVE_SHOTS;
 
       if (!capturedShots.length) {
         strip.innerHTML = `<div class="cam-thumb-empty">Shutter button dabakar lagatar multiple photos click karein</div>`;
@@ -839,7 +1193,6 @@
 
         const img = document.createElement('img');
         img.src = shot.dataUrl;
-        img.alt = `Shot ${idx + 1}`;
         item.appendChild(img);
 
         const num = document.createElement('span');
@@ -865,20 +1218,15 @@
 
     function closeAiLiveCamera() {
       if (aiCameraStream) {
-        aiCameraStream.getTracks().forEach(track => {
-          try { track.stop(); } catch (e) {}
-        });
+        aiCameraStream.getTracks().forEach(track => { try { track.stop(); } catch (e) {} });
         aiCameraStream = null;
       }
       aiVideoTrack = null;
       aiTorchEnabled = false;
-
       const video = document.getElementById('liveCamVideo');
       if (video) video.srcObject = null;
-
       const modal = document.getElementById('aiCameraModal');
       if (modal) modal.classList.add('hidden');
-
       updateCapturedShotsUI();
     }
 
@@ -938,7 +1286,6 @@
         const img = document.createElement('img');
         img.className = 'preview-media';
         img.src = shot.dataUrl;
-        img.alt = `Live Shot ${idx + 1}`;
         img.onclick = () => openZoomModal(shot.dataUrl, `Live Shot #${idx + 1} (${shot.capturedAt})`);
         card.appendChild(img);
 
@@ -948,7 +1295,46 @@
       previewWrap.classList.remove('hidden');
     }
 
-    // --- SUBMIT BRAND-LOCKED 1-PASS BATCH TO GEMINI AUDIT API ---
+    // ==========================================
+    // 🤖 AUTO ZOOM-CROP + SIDE-BY-SIDE AI AUDIT PIPELINE
+    // ==========================================
+
+    function loadHtmlImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Crop image load failed'));
+        img.src = src;
+      });
+    }
+
+    function cropBoxFromLoadedImage(img, box) {
+      const baseW = img.width;
+      const baseH = img.height;
+      const rawX = (box.xmin / 1000) * baseW;
+      const rawY = (box.ymin / 1000) * baseH;
+      const rawW = ((box.xmax - box.xmin) / 1000) * baseW;
+      const rawH = ((box.ymax - box.ymin) / 1000) * baseH;
+
+      // 5% margin so edges & small wattage text stay intact
+      const padX = rawW * 0.05;
+      const padY = rawH * 0.05;
+      const sx = Math.max(0, Math.round(rawX - padX));
+      const sy = Math.max(0, Math.round(rawY - padY));
+      const sw = Math.min(baseW - sx, Math.round(rawW + padX * 2));
+      const sh = Math.min(baseH - sy, Math.round(rawH + padY * 2));
+
+      const scale = Math.min(1, CROP_MAX_DIMENSION / Math.max(sw, sh, 1));
+      const outW = Math.max(40, Math.round(sw * scale));
+      const outH = Math.max(40, Math.round(sh * scale));
+
+      const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      canvas.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
+      return canvas.toDataURL('image/jpeg', 0.88);
+    }
+
     async function submitAiAudit() {
       const selectedBrand = document.getElementById('aiBrandSelect').value;
       if (!selectedBrand) {
@@ -967,35 +1353,97 @@
       const btn = document.getElementById('aiSubmitBtn');
       const statusMsg = document.getElementById('aiStatusMsg');
       const resultDiv = document.getElementById('auditResult');
+      const rackVal = document.getElementById('aiRack').value.trim();
 
       btn.disabled = true;
       resultDiv.innerHTML = "";
 
       const processedImages = capturedShots.map(s => s.dataUrl);
-      statusMsg.innerHTML = `<span style="color:#d97706;">Running 1-Pass ${escapeHtml(selectedBrand)} audit on ${processedImages.length} live photo(s)... ⏳</span>`;
+      statusMsg.innerHTML = `<span style="color:#1245A8;">Step 1/2: Detecting boxes &amp; running 1-Pass ${escapeHtml(selectedBrand)} scan... ⏳</span>`;
 
       try {
-        const payload = {
+        const res = await callAPI({
           action: "runGeminiStockAudit",
           brand: selectedBrand,
           liveCameraOnly: true,
           staffName: currentUser || "Staff",
-          rack: document.getElementById('aiRack').value.trim(),
+          rack: rackVal,
           sealedCartonNotes: document.getElementById('aiNotes').value.trim(),
           images: processedImages
-        };
+        });
 
-        const res = await callAPI(payload);
-
-        if (res.success) {
-          statusMsg.innerHTML = `<span style="color:#10b981;">✅ ${escapeHtml(selectedBrand)} 1-Pass Audit complete &amp; saved to Sheet!</span>`;
-          lastAuditRes = res;
-          lastProcessedImages = processedImages;
-          renderReport(lastAuditRes, lastProcessedImages);
-          clearCapturedShots();
-        } else {
+        if (!res.success) {
           statusMsg.innerHTML = `<span style="color:#E60000;">❌ ${escapeHtml(res.message || "Audit failed.")}</span>`;
+          return;
         }
+
+        let finalRes = res;
+
+        // STEP 2 (100% AUTOMATIC): If Reference Photos exist for these boxes, auto-crop & run AI side-by-side match
+        if (res.pendingVisualVerify && Array.isArray(res.visualVerifyQueue) && res.visualVerifyQueue.length > 0 && Array.isArray(res.rawBoxes)) {
+          const loadedImgs = await Promise.all(processedImages.map(src => loadHtmlImage(src)));
+          const updatedBoxes = res.rawBoxes.slice();
+          const queue = res.visualVerifyQueue;
+
+          for (let q = 0; q < queue.length; q++) {
+            const task = queue[q];
+            statusMsg.innerHTML = `<span style="color:#1245A8;">Step 2/2: AI Side-by-Side Photo Matching — Box ${q + 1} / ${queue.length}... 🔍</span>`;
+
+            const imgIdx = processedImages.length === 1 ? 0 : Math.min(loadedImgs.length - 1, Math.max(0, Number(task.box?.image_index) || 0));
+            const cropBase64 = cropBoxFromLoadedImage(loadedImgs[imgIdx], task.box);
+
+            const vRes = await callAPI({
+              action: "verifyBoxWithRefPhotos",
+              brand: selectedBrand,
+              rack: rackVal,
+              cropImage: cropBase64,
+              detectedLabel: task.detectedLabel,
+              detectedColour: task.detectedColour,
+              readText: task.readText,
+              currentCatalogIdx: task.currentCatalogIdx,
+              candidateIndices: task.candidateIndices
+            });
+
+            if (vRes.success && !vRes.skipped) {
+              const targetBox = updatedBoxes.find(b => b.boxId === task.boxId);
+              if (targetBox) {
+                if (typeof vRes.matchedCatalogIndex === 'number' && vRes.matchedCatalogIndex >= 0) {
+                  targetBox.catalog_index = vRes.matchedCatalogIndex;
+                  targetBox.confidence = vRes.confidence || 'HIGH';
+                  targetBox.visualVerified = true;
+                  targetBox.match_reason = `📸 Ref-Photo Match: ${vRes.visualReason || 'Saved reference photo se side-by-side match hua.'}`;
+                } else if (vRes.visualReason) {
+                  targetBox.match_reason = `${targetBox.match_reason} | Ref Check: ${vRes.visualReason}`;
+                }
+              }
+            }
+          }
+
+          statusMsg.innerHTML = `<span style="color:#1245A8;">Finalizing visually verified Tally report... ⏳</span>`;
+          const finRes = await callAPI({
+            action: "finalizeVisualAudit",
+            brand: selectedBrand,
+            rack: rackVal,
+            staffName: currentUser || "Staff",
+            modelUsed: res.modelUsed,
+            auditOverview: res.auditOverview,
+            boxes: updatedBoxes,
+            sealedAdditions: res.sealedAdditions || []
+          });
+
+          if (finRes.success) {
+            finalRes = finRes;
+          }
+        }
+
+        const visMsg = (finalRes.visualVerifiedCount || 0) > 0
+          ? ` (${finalRes.visualVerifiedCount} boxes Ref-Photo Verified!)`
+          : '';
+        statusMsg.innerHTML = `<span style="color:#10b981;">✅ ${escapeHtml(selectedBrand)} Audit complete &amp; saved!${visMsg}</span>`;
+        lastAuditRes = finalRes;
+        lastProcessedImages = processedImages;
+        renderReport(lastAuditRes, lastProcessedImages);
+        clearCapturedShots();
       } catch (err) {
         statusMsg.innerHTML = `<span style="color:#E60000;">❌ Error: ${escapeHtml(err.message)}</span>`;
       } finally {
@@ -1006,16 +1454,6 @@
     // ==========================================
     // 🧠 FIX & TEACH AI MODAL ENGINE
     // ==========================================
-
-    async function ensureCatalogLoaded() {
-      if (catalogCache) return catalogCache;
-      const res = await callAPI({ action: "getCatalogList" });
-      if (res.success && Array.isArray(res.items)) {
-        catalogCache = res.items;
-        return catalogCache;
-      }
-      throw new Error(res.message || 'Catalog load failed.');
-    }
 
     async function openTeachModal(kind, index) {
       if (!lastAuditRes) return;
@@ -1060,7 +1498,7 @@
       modal.classList.remove('hidden');
 
       try {
-        await ensureCatalogLoaded();
+        await ensureCatalogLoaded(false);
         filterTeachCatalog();
       } catch (err) {
         resultsDiv.innerHTML = `<div style="padding:10px; font-size:12px; color:#E60000; text-align:center;">❌ ${escapeHtml(err.message)}</div>`;
@@ -1087,7 +1525,7 @@
       }).slice(0, 40);
 
       if (!filtered.length) {
-        resultsDiv.innerHTML = `<div style="padding:10px; font-size:12px; color:#64748b; text-align:center;">Koi matching SKU nahi mila. Alag keyword try karein.</div>`;
+        resultsDiv.innerHTML = `<div style="padding:10px; font-size:12px; color:#64748b; text-align:center;">Koi matching SKU nahi mila.</div>`;
         return;
       }
 
@@ -1202,7 +1640,7 @@
       }
     }
 
-    // --- CANVAS PROOF RENDERER (PRODUCT-WISE + QTY-WISE + NUMBER-WISE OVERLAY) ---
+    // --- CANVAS PROOF RENDERER ---
     function wrapCanvasText(ctx, text, maxWidth) {
       const words = String(text || '').split(/\s+/);
       const lines = [];
@@ -1262,12 +1700,10 @@
           await navigator.share(shareData);
         } else {
           downloadProofCanvas(canvasId, imgIdx);
-          alert('Direct share is browser mein supported nahi hai — proof photo download ho gayi hai, ab WhatsApp par bhej dein.');
+          alert('Proof photo download ho gayi hai, ab WhatsApp par bhej dein.');
         }
       } catch (err) {
-        if (err && err.name !== 'AbortError') {
-          downloadProofCanvas(canvasId, imgIdx);
-        }
+        if (err && err.name !== 'AbortError') downloadProofCanvas(canvasId, imgIdx);
       }
     }
 
@@ -1277,7 +1713,6 @@
 
       container.innerHTML = '';
 
-      // Pre-assign sequential unit numbers (1/2, 2/2...) per product across the batch
       const itemBoxEntries = [];
       visualItems.forEach(item => {
         const boxes = Array.isArray(item.boxes) ? item.boxes : [];
@@ -1352,11 +1787,7 @@
               : ` | Qty: ${item.aiQty} (UNLISTED)`;
             const fullLine = `${item.title}${statusSuffix}`;
             const wrapped = wrapCanvasText(tempCtx, fullLine, textMaxW);
-            return {
-              badgeNo: item.badgeNo,
-              color: item.color,
-              lines: wrapped
-            };
+            return { badgeNo: item.badgeNo, color: item.color, lines: wrapped };
           });
 
           let footerHeight = pad + headerFont + Math.round(pad * 0.7);
@@ -1373,10 +1804,8 @@
           canvas.height = baseH + footerHeight;
           const ctx = canvas.getContext('2d');
 
-          // 1. Original live photo
           ctx.drawImage(img, 0, 0, baseW, baseH);
 
-          // 2. Product-wise + Qty-wise + Number-wise bounding boxes
           const strokeWidth = Math.max(4, Math.round(baseW / 200));
           const badgeFontSize = Math.max(18, Math.round(baseW / 32));
           const tagFontSize = Math.max(13, Math.round(baseW / 48));
@@ -1398,7 +1827,6 @@
             ctx.lineWidth = strokeWidth;
             ctx.strokeRect(x, y, w, h);
 
-            // Top-left INSIDE badge: "#1 (1/2)"
             const label = `#${entry.badgeNo} (${entry.unitNo}/${entry.unitTotal})`;
             ctx.font = `bold ${badgeFontSize}px Inter, Arial, sans-serif`;
             const padX = Math.round(badgeFontSize * 0.4);
@@ -1417,7 +1845,6 @@
             ctx.textBaseline = 'middle';
             ctx.fillText(label, badgeX + padX, badgeY + badgeH / 2 + 1);
 
-            // Short product name tag right below badge inside the box
             if (entry.shortTag && h > badgeH + tagFontSize * 1.8) {
               ctx.font = `bold ${tagFontSize}px Inter, Arial, sans-serif`;
               let tagText = entry.shortTag;
@@ -1440,7 +1867,6 @@
             }
           });
 
-          // 3. Per-Photo Clean Legend Strip at bottom
           ctx.fillStyle = '#0B1F4B';
           ctx.fillRect(0, baseH, baseW, footerHeight);
 
@@ -1515,6 +1941,7 @@
           status: r.status,
           confidence: r.confidence || 'MEDIUM',
           fromMemory: Boolean(r.fromMemory),
+          visualVerified: Boolean(r.visualVerified),
           taughtNow: Boolean(r.taughtNow),
           detectedAs: r.detectedAs || '',
           readText: r.readText || '',
@@ -1544,6 +1971,7 @@
           status: 'UNLISTED',
           confidence: u.confidence || 'MEDIUM',
           fromMemory: false,
+          visualVerified: false,
           taughtNow: false,
           detectedAs: u.visible_label,
           readText: u.readText || '',
@@ -1555,16 +1983,17 @@
         });
       });
 
-      lastShareSummary = `Yash Marketing 1-Pass AI Audit (${brandsLabel})\n` +
+      lastShareSummary = `Yash Marketing Visual AI Audit (${brandsLabel})\n` +
         visualItems.map(v => v.type === 'matched'
           ? `#${v.badgeNo} ${v.title} — Tally: ${v.tallyQty}, AI: ${v.aiQty} (${v.status})`
           : `#${v.badgeNo} ${v.title} — AI: ${v.aiQty} (UNLISTED)`
         ).join('\n');
 
-      const memInfo = `🧠 Memory Rules: ${Number(res.memoryRulesTotal) || 0}` +
-        ((Number(res.memoryAutoMatched) || 0) > 0 ? ` (${res.memoryAutoMatched} auto-matched)` : '');
+      const visTag = (Number(res.visualVerifiedCount) || 0) > 0
+        ? ` • 📸 <b>${res.visualVerifiedCount} Ref-Photo Verified</b>`
+        : '';
 
-      const statsLine = `<div style="font-size:11px; color:#475569; text-align:center; margin-top:4px;">1-Pass Full Brand Catalog: <b>${Number(res.candidatesChecked) || 0} SKUs</b> checked • Boxes Marked: <b>${Number(res.totalBoxesMarked) || 0}</b> • ${escapeHtml(res.modelUsed || '')}<br>${memInfo}</div>`;
+      const statsLine = `<div style="font-size:11px; color:#475569; text-align:center; margin-top:4px;">Catalog: <b>${Number(res.candidatesChecked) || 0} SKUs</b> • Marked: <b>${Number(res.totalBoxesMarked) || 0}</b>${visTag}<br>${escapeHtml(res.modelUsed || '')} • 🧠 Memory: ${Number(res.memoryRulesTotal) || 0}</div>`;
 
       let html = `
         <div class="detected-banner">🎯 Locked Brand: ${escapeHtml(brandsLabel)} (Temp 0.0)</div>
@@ -1575,7 +2004,6 @@
           <div class="ai-chip chip-mismatch">Diff: ${mismatchCount}</div>
         </div>`;
 
-      // 1. Visual Proof Photo (with per-photo clean #1/#2 Legend + Share/Zoom/Save)
       if (processedImages && processedImages.length > 0) {
         html += `
           <div class="proof-section">
@@ -1584,7 +2012,6 @@
           </div>`;
       }
 
-      // 2. Tally Comparison Table with One-Tap Fix & Teach
       if (report.length > 0) {
         html += `
           <div class="table-wrap" style="margin-top:12px;">
@@ -1597,16 +2024,17 @@
         visualItems.filter(v => v.type === 'matched').forEach(r => {
           let bg = '#fee2e2';
           if (r.status === 'MATCH') bg = '#dcfce7';
-          else if (r.status.startsWith('EXCESS')) bg = '#fef3c7';
+          else if (r.status.startsWith('EXCESS')) bg = '#eff6ff';
 
           const diffStr = r.diff > 0 ? `+${r.diff}` : `${r.diff}`;
-          const learnTag = r.taughtNow
-            ? `<span class="taught-badge">✅ Taught</span>`
-            : (r.fromMemory ? `<span class="mem-badge">🧠 Memory</span>` : '');
+          const badges = [
+            r.visualVerified ? `<span class="vis-badge">📸 Ref Matched</span>` : '',
+            r.taughtNow ? `<span class="taught-badge">✅ Taught</span>` : (r.fromMemory ? `<span class="mem-badge">🧠 Memory</span>` : '')
+          ].join('');
 
           html += `<tr style="background:${bg}">
             <td>
-              <span class="badge-pill" style="background:${r.color};">#${r.badgeNo}</span><b>${escapeHtml(r.title)}</b>${learnTag}
+              <span class="badge-pill" style="background:${r.color};">#${r.badgeNo}</span><b>${escapeHtml(r.title)}</b>${badges}
               ${r.colour ? `<br><small>Colour: ${escapeHtml(r.colour)}</small>` : ''}
               <div><button type="button" class="teach-inline-btn" onclick="openTeachModal('matched', ${r.listIndex})">✏️ Fix &amp; Teach</button></div>
             </td>
@@ -1620,14 +2048,13 @@
         html += `</tbody></table></div>`;
       }
 
-      // Unmatched Warning Box with One-Tap Fix & Teach
       const unmatchedVisuals = visualItems.filter(v => v.type === 'unmatched');
       if (unmatchedVisuals.length > 0) {
-        html += `<div style="margin-top:12px; font-size:12px; background:#fff7ed; border:1px solid #fdba74; padding:10px; border-radius:8px;">
+        html += `<div style="margin-top:12px; font-size:12px; background:#fef2f2; border:1px solid #fecaca; padding:10px; border-radius:8px;">
           <b>⚠️ ${escapeHtml(brandsLabel)} ke ${escapeHtml(res.sourceSheet || 'ItemMaster')} catalog mein match nahi mila:</b>
           <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">`;
         unmatchedVisuals.forEach(u => {
-          html += `<div style="background:#ffffff; border:1px solid #fed7aa; border-radius:7px; padding:8px;">
+          html += `<div style="background:#ffffff; border:1px solid #fecaca; border-radius:7px; padding:8px;">
             <div><span class="badge-pill" style="background:${u.color};">#${u.badgeNo}</span><b>${escapeHtml(u.title)}</b> — AI Qty: ${u.aiQty}</div>
             <button type="button" class="teach-inline-btn" onclick="openTeachModal('unmatched', ${u.listIndex})">🧠 Map SKU &amp; Teach AI</button>
           </div>`;
@@ -1635,7 +2062,6 @@
         html += `</div></div>`;
       }
 
-      // 3. Collapsible Audit Explanation (Default Collapsed)
       if (visualItems.length > 0) {
         html += `<details class="explain-accordion">
           <summary>📋 Audit Explanation (${visualItems.length} items)</summary>
@@ -1662,9 +2088,9 @@
               <div class="explain-row"><b>📍 Photo mein kahan dikha:</b> ${escapeHtml(item.positionInPhoto || 'Position info unavailable')}</div>
               <div class="explain-row"><b>🔎 Box par kya padha:</b> ${escapeHtml(item.readText || item.detectedAs || '-')}</div>
               <div class="explain-row"><b>🧮 Count kaise hua:</b> ${escapeHtml(item.countExplanation || `Total ${item.aiQty} pcs count hue`)}</div>
-              <div class="explain-row"><b>🔗 Sheet match logic:</b> ${escapeHtml(item.matchReason || '-')}</div>
+              <div class="explain-row"><b>🔗 Sheet / Visual match logic:</b> ${escapeHtml(item.matchReason || '-')}</div>
               <div class="explain-row"><b>⚖️ Final Tally:</b> ${tallyLine}</div>
-              ${item.notes ? `<div class="explain-row" style="color:#b45309;"><b>⚠️ Note:</b> ${escapeHtml(item.notes)}</div>` : ''}
+              ${item.notes ? `<div class="explain-row" style="color:#E60000;"><b>⚠️ Note:</b> ${escapeHtml(item.notes)}</div>` : ''}
             </div>`;
         });
 
@@ -1692,9 +2118,7 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && aiCameraStream) {
-        closeAiLiveCamera();
-      }
+      if (document.hidden && aiCameraStream) closeAiLiveCamera();
     });
     window.addEventListener("beforeunload", closeAiLiveCamera);
 
